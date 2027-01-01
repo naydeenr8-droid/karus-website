@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Preview of the Karus Designs studio website: a light, editorial single-page site with a hero statement, a scroll-driven stage where real event builds swap behind giant words, a calm sideways strip of case files, nine services, the studio story and a contact form. Similar to a creative agency portfolio site.">
 <meta name="description" content="Karus Designs is a branding and advertising agency in Cairo: brand identity, events and production, photography, content, social media, websites and media buying for brands in Egypt, the UAE and Saudi Arabia.">
 <link rel="canonical" href="https://karusdesigns.com/">
-<meta name="theme-color" content="#E9E8E9">
+<meta name="theme-color" content="#F4F2EE">
 <link rel="icon" type="image/png" href="assets/new/favicon.png">
 <link rel="apple-touch-icon" href="assets/new/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/mint.css">
 <style>:where(img){height:auto}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -38,13 +39,7 @@
   --border-camel:rgba(186,161,128,0.35);
 }
 html{scroll-behavior:smooth;font-size:16px}
-body{background:var(--dark);color:var(--text-primary);font-family:'Inter',sans-serif;overflow-x:hidden;cursor:none}
-
-/* Custom cursor */
-.cursor{position:fixed;width:8px;height:8px;background:var(--brown-mid);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.2s,height 0.2s,background 0.2s}
-.cursor-follower{position:fixed;width:36px;height:36px;border:1px solid var(--brown-mid);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform 0.25s cubic-bezier(0.25,0.46,0.45,0.94),width 0.3s,height 0.3s,opacity 0.3s;opacity:0.5}
-.cursor.hover{width:14px;height:14px;background:var(--brown)}
-.cursor-follower.hover{width:56px;height:56px;opacity:0.3}
+body{background:var(--dark);color:var(--text-primary);font-family:'Inter',sans-serif;overflow-x:hidden}
 
 /* Scrollbar */
 ::-webkit-scrollbar{width:3px}
@@ -52,17 +47,17 @@ body{background:var(--dark);color:var(--text-primary);font-family:'Inter',sans-s
 ::-webkit-scrollbar-thumb{background:var(--camel);border-radius:2px;border:1px solid var(--bg-deep)}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:28px 60px;display:flex;align-items:center;justify-content:space-between;transition:all 0.4s ease}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:28px 60px;display:flex;align-items:center;justify-content:space-between;transition:background-color .2s ease,padding .2s ease}
 nav.scrolled{background:rgba(244,242,238,0.97);backdrop-filter:blur(20px);padding:18px 60px;border-bottom:1px solid rgba(75,57,46,0.12)}
 .nav-logo{display:flex;align-items:center;text-decoration:none}
 .nav-logo-text{font-family:'Belleza',serif;font-size:20px;color:var(--cement);letter-spacing:0.12em}
 .nav-links{display:flex;align-items:center;gap:44px;list-style:none}
 .nav-links a{text-decoration:none;color:#3A2218;opacity:1;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;transition:opacity 0.3s,color 0.3s;position:relative}
 .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--brown);transition:width 0.3s}
-.nav-links a:hover{opacity:1;color:var(--brown)}
-.nav-links a:hover::after{width:100%}
+@media(hover:hover) and (pointer:fine){.nav-links a:hover{opacity:1;color:var(--brown)}}
+@media(hover:hover) and (pointer:fine){.nav-links a:hover::after{width:100%}}
 .nav-cta{background:var(--brown)!important;color:var(--white)!important;opacity:1!important;padding:10px 24px;border-radius:2px;font-weight:600!important;letter-spacing:0.15em;transition:background 0.3s!important}
-.nav-cta:hover{background:var(--camel)!important;color:var(--text-primary)!important}
+@media(hover:hover) and (pointer:fine){.nav-cta:hover{background:var(--camel)!important;color:var(--text-primary)!important}}
 .nav-cta::after{display:none!important}
 
 /* ============ HERO ============ */
@@ -88,10 +83,10 @@ nav.scrolled{background:rgba(244,242,238,0.97);backdrop-filter:blur(20px);paddin
 .hero-title em{font-style:italic;color:var(--camel);font-family:'Belleza',serif;font-style:normal}
 .hero-subtitle{font-size:16px;color:var(--text-secondary);opacity:0.8;letter-spacing:0.04em;line-height:1.75;max-width:520px;margin:0 auto 52px;font-weight:300}
 .hero-actions{display:flex;align-items:center;gap:24px;justify-content:center;flex-wrap:wrap}
-.btn-primary{background:var(--brown);color:var(--white);padding:16px 40px;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;font-weight:700;border:none;border-radius:2px;text-decoration:none;transition:all 0.3s;display:inline-flex;align-items:center;gap:10px;cursor:pointer}
-.btn-primary:hover{background:var(--camel);color:var(--text-primary);transform:translateY(-2px)}
-.btn-ghost{color:var(--text-primary);padding:16px 32px;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;font-weight:500;border:1px solid rgba(75,57,46,0.25);border-radius:2px;text-decoration:none;transition:all 0.3s;display:inline-flex;align-items:center;gap:10px;cursor:pointer}
-.btn-ghost:hover{border-color:var(--brown);color:var(--brown)}
+.btn-primary{background:var(--brown);color:var(--white);padding:16px 40px;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;font-weight:700;border:none;border-radius:2px;text-decoration:none;transition:background-color .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease,transform .16s cubic-bezier(.23,1,.32,1);display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+@media(hover:hover) and (pointer:fine){.btn-primary:hover{background:var(--camel);color:var(--text-primary);}}
+.btn-ghost{color:var(--text-primary);padding:16px 32px;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;font-weight:500;border:1px solid rgba(75,57,46,0.25);border-radius:2px;text-decoration:none;transition:background-color .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease,transform .16s cubic-bezier(.23,1,.32,1);display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+@media(hover:hover) and (pointer:fine){.btn-ghost:hover{border-color:var(--brown);color:var(--brown)}}
 .hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0.35}
 .hero-scroll span{font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--brown-mid)}
 .scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--brown-mid),transparent);animation:scrollDrop 2s ease-in-out infinite}
@@ -121,10 +116,8 @@ nav.scrolled{background:rgba(244,242,238,0.97);backdrop-filter:blur(20px);paddin
 .studio-right{position:relative}
 .studio-image-stack{position:relative;height:580px}
 .studio-img{position:absolute;border-radius:3px;overflow:hidden}
-.studio-img-1{width:70%;top:0;right:0;animation:floatA 7s ease-in-out infinite}
-.studio-img-2{width:52%;bottom:30px;left:0;z-index:2;animation:floatB 7s ease-in-out infinite 1.8s}
-@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.studio-img-1{width:70%;top:0;right:0}
+.studio-img-2{width:52%;bottom:30px;left:0;z-index:2}
 .studio-brand-pill{position:absolute;top:50%;left:-10px;transform:translateY(-50%);background:rgba(244,242,238,0.96);border:1px solid rgba(75,57,46,0.15);backdrop-filter:blur(20px);border-radius:6px;padding:18px 24px;z-index:10}
 .studio-brand-pill .stat-num{font-family:'Belleza',serif;font-size:34px;color:var(--brown);line-height:1}
 .studio-brand-pill .stat-label{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);opacity:1;margin-top:4px}
@@ -143,31 +136,31 @@ nav.scrolled{background:rgba(244,242,238,0.97);backdrop-filter:blur(20px);paddin
 .section-header h2{font-family:'Inter',sans-serif;font-size:clamp(28px,3.5vw,48px);color:var(--text-primary);font-weight:800;text-transform:uppercase;letter-spacing:0.02em;line-height:1.1}
 .section-header p{font-size:15px;line-height:1.8;color:var(--text-secondary);opacity:0.85;max-width:360px;font-weight:300}
 .services-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.service-card{background:rgba(255,255,255,0.65);border:1px solid rgba(75,57,46,0.1);padding:48px 38px;transition:all 0.4s ease;position:relative;overflow:hidden;cursor:default}
+.service-card{background:rgba(255,255,255,0.65);border:1px solid rgba(75,57,46,0.1);padding:48px 38px;transition:background-color .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease,transform .16s cubic-bezier(.23,1,.32,1);position:relative;overflow:hidden;cursor:default}
 .service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(186,161,128,0.12) 0%,transparent 60%);opacity:0;transition:opacity 0.4s}
-.service-card:hover{background:rgba(255,255,255,0.95);border-color:rgba(186,161,128,0.5);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.3)}
-.service-card:hover::before{opacity:1}
+@media(hover:hover) and (pointer:fine){.service-card:hover{background:rgba(255,255,255,0.95);border-color:rgba(186,161,128,0.5);;box-shadow:0 20px 60px rgba(0,0,0,0.3)}}
+@media(hover:hover) and (pointer:fine){.service-card:hover::before{opacity:1}}
 .service-num{font-size:10px;letter-spacing:0.22em;color:var(--camel);opacity:0.7;margin-bottom:28px;font-weight:600}
 
 
 .service-card h3{font-family:'Inter',sans-serif;font-size:13px;color:var(--text-primary);margin-bottom:14px;letter-spacing:0.12em;font-weight:700;text-transform:uppercase}
 .service-card p{font-size:13.5px;line-height:1.85;color:var(--text-secondary);opacity:0.9;font-weight:300}
 .service-link{margin-top:28px;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--brown-mid);opacity:0;transition:opacity 0.3s;display:flex;align-items:center;gap:8px}
-.service-card:hover .service-link{opacity:0.75}
+@media(hover:hover) and (pointer:fine){.service-card:hover .service-link{opacity:0.75}}
 
 /* ============ PROJECTS ============ */
 #projects{padding:140px 60px;background:var(--white)}
 .projects-header{max-width:1300px;margin:0 auto 72px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px}
 .projects-header h2{font-family:'Inter',sans-serif;font-size:clamp(28px,3.5vw,48px);color:var(--text-primary);line-height:1.1;font-weight:800;text-transform:uppercase;letter-spacing:0.02em}
 .filter-tabs{display:flex;gap:8px;flex-wrap:wrap}
-.filter-tab{padding:8px 18px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;border:1px solid rgba(75,57,46,0.2);background:transparent;color:var(--text-secondary);opacity:0.7;border-radius:2px;cursor:pointer;transition:all 0.3s;font-family:'Inter',sans-serif}
-.filter-tab.active,.filter-tab:hover{border-color:var(--brown-mid);color:var(--brown);opacity:1;background:rgba(75,57,46,0.06)}
+.filter-tab{padding:8px 18px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;border:1px solid rgba(75,57,46,0.2);background:transparent;color:var(--text-secondary);opacity:0.7;border-radius:2px;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease,transform .16s cubic-bezier(.23,1,.32,1);font-family:'Inter',sans-serif}
+.filter-tab.active{border-color:var(--brown-mid);color:var(--brown);opacity:1;background:rgba(75,57,46,0.06)}@media(hover:hover) and (pointer:fine){.filter-tab:hover{border-color:var(--brown-mid);color:var(--brown);opacity:1;background:rgba(75,57,46,0.06)}}
 .projects-masonry{max-width:1300px;margin:0 auto;columns:3;gap:20px}
 .project-card{break-inside:avoid;margin-bottom:20px;position:relative;overflow:hidden;border-radius:3px;cursor:pointer;display:block;transition:opacity 0.4s,transform 0.4s}
 .project-card img{display:block;transition:transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94)}
-.project-card:hover img{transform:scale(1.04)}
+
 .project-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(22,19,18,0.94) 0%,rgba(22,19,18,0.3) 55%,transparent 100%);opacity:0;transition:opacity 0.4s;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
-.project-card:hover .project-overlay{opacity:1}
+@media(hover:hover) and (pointer:fine){.project-card:hover .project-overlay{opacity:1}}
 .project-category{font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--camel);margin-bottom:7px}
 .project-name{font-family:'Belleza',serif;font-size:18px;color:var(--cement)}
 .project-desc{font-size:12px;color:var(--cement);opacity:0.55;margin-top:5px;line-height:1.5}
@@ -180,7 +173,7 @@ nav.scrolled{background:rgba(244,242,238,0.97);backdrop-filter:blur(20px);paddin
 .contact-left>p{font-size:15px;line-height:1.85;color:var(--text-secondary);opacity:0.9;font-weight:300;margin-bottom:44px}
 .contact-info{display:flex;flex-direction:column;gap:16px}
 .contact-info-item{display:flex;align-items:flex-start;gap:18px;padding:20px;background:rgba(255,255,255,0.5);border:1px solid rgba(75,57,46,0.1);border-radius:3px;transition:border-color 0.3s}
-.contact-info-item:hover{border-color:rgba(186,161,128,0.5);background:rgba(255,255,255,0.85)}
+@media(hover:hover) and (pointer:fine){.contact-info-item:hover{border-color:rgba(186,161,128,0.5);background:rgba(255,255,255,0.85)}}
 .contact-info-icon{width:38px;height:38px;background:rgba(186,161,128,0.2);border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .contact-info-icon svg{width:17px;height:17px;stroke:var(--brown-mid);stroke-width:1.5;fill:none}
 .contact-info-label{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--brown-mid);opacity:0.8;margin-bottom:5px}
@@ -194,8 +187,8 @@ nav.scrolled{background:rgba(244,242,238,0.97);backdrop-filter:blur(20px);paddin
 .form-group input::placeholder,.form-group textarea::placeholder{opacity:0.4;color:var(--text-muted)}
 .form-group textarea{resize:vertical;min-height:130px;line-height:1.7}
 .form-group select option{background:var(--white);color:var(--text-primary)}
-.form-submit{background:var(--brown);color:var(--white);border:none;padding:17px 44px;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;border-radius:2px;transition:all 0.3s;align-self:flex-start}
-.form-submit:hover{background:var(--camel);color:var(--text-primary);transform:translateY(-2px)}
+.form-submit{background:var(--brown);color:var(--white);border:none;padding:17px 44px;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;border-radius:2px;transition:background-color .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease,transform .16s cubic-bezier(.23,1,.32,1);align-self:flex-start}
+@media(hover:hover) and (pointer:fine){.form-submit:hover{background:var(--camel);color:var(--text-primary);}}
 
 /* ============ FOOTER ============ */
 footer{background:var(--brown);border-top:none;padding:56px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:28px}
@@ -204,17 +197,17 @@ footer{background:var(--brown);border-top:none;padding:56px 60px;display:flex;ju
 .footer-tagline{font-size:11px;letter-spacing:0.1em;color:var(--camel-light);opacity:0.6;margin-top:6px}
 .footer-links{display:flex;gap:28px;flex-wrap:wrap}
 .footer-links a{text-decoration:none;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--camel-light);opacity:0.6;transition:opacity 0.3s,color 0.3s}
-.footer-links a:hover{opacity:1;color:var(--white)}
+@media(hover:hover) and (pointer:fine){.footer-links a:hover{opacity:1;color:var(--white)}}
 .footer-copy{font-size:11px;color:var(--camel-light);opacity:0.5;width:100%;text-align:center;margin-top:28px;padding-top:28px;border-top:1px solid rgba(186,161,128,0.2)}
 
 /* ============ ANIMATIONS ============ */
-.reveal{opacity:0;transform:translateY(36px);transition:opacity 0.85s cubic-bezier(0.25,0.46,0.45,0.94),transform 0.85s cubic-bezier(0.25,0.46,0.45,0.94)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.425s cubic-bezier(0.25,0.46,0.45,0.94),transform 0.425s cubic-bezier(0.25,0.46,0.45,0.94)}
 .reveal.visible{opacity:1;transform:translateY(0)}
-.reveal-delay-1{transition-delay:0.12s}
-.reveal-delay-2{transition-delay:0.22s}
-.reveal-delay-3{transition-delay:0.34s}
-.reveal-delay-4{transition-delay:0.46s}
-.reveal-delay-5{transition-delay:0.58s}
+.reveal-delay-1{transition-delay:0.06s}
+.reveal-delay-2{transition-delay:0.11s}
+.reveal-delay-3{transition-delay:0.17s}
+.reveal-delay-4{transition-delay:0.23s}
+.reveal-delay-5{transition-delay:0.29s}
 
 /* ============ RESPONSIVE ============ */
 @media(max-width:1024px){
@@ -241,19 +234,19 @@ footer{background:var(--brown);border-top:none;padding:56px 60px;display:flex;ju
 }
 
 /* ── SERVICE CARD REDESIGN ── */
-.service-card{background:rgba(255,255,255,0.65);border:1px solid rgba(75,57,46,0.1);transition:all 0.4s ease;position:relative;overflow:hidden;cursor:default;display:flex;flex-direction:column;padding:0}
+.service-card{background:rgba(255,255,255,0.65);border:1px solid rgba(75,57,46,0.1);transition:background-color .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease,transform .16s cubic-bezier(.23,1,.32,1);position:relative;overflow:hidden;cursor:default;display:flex;flex-direction:column;padding:0}
 .service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(186,161,128,0.12) 0%,transparent 60%);opacity:0;transition:opacity 0.4s;z-index:1;pointer-events:none}
-.service-card:hover{background:rgba(255,255,255,0.95);border-color:rgba(186,161,128,0.5);transform:translateY(-4px);box-shadow:0 20px 60px rgba(75,57,46,0.12)}
-.service-card:hover::before{opacity:1}
+@media(hover:hover) and (pointer:fine){.service-card:hover{background:rgba(255,255,255,0.95);border-color:rgba(186,161,128,0.5);;box-shadow:0 20px 60px rgba(75,57,46,0.12)}}
+@media(hover:hover) and (pointer:fine){.service-card:hover::before{opacity:1}}
 .service-card-img{width:100%;overflow:hidden;aspect-ratio:16/9;flex-shrink:0}
 .service-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);display:block}
-.service-card:hover .service-card-img img{transform:scale(1.04)}
+
 .service-card-body{padding:32px 32px 36px;flex:1;display:flex;flex-direction:column}
 .service-num{font-size:10px;letter-spacing:0.22em;color:var(--camel);opacity:0.7;margin-bottom:14px;font-weight:600}
 .service-card h3{font-family:'Inter',sans-serif;font-size:13px;color:var(--text-primary);margin-bottom:12px;letter-spacing:0.12em;font-weight:700;text-transform:uppercase}
 .service-card p{font-size:13.5px;line-height:1.85;color:var(--text-secondary);opacity:0.9;font-weight:300;flex:1}
 .service-link{margin-top:24px;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--brown-mid);opacity:0;transition:opacity 0.3s;display:flex;align-items:center;gap:8px}
-.service-card:hover .service-link{opacity:0.75}
+@media(hover:hover) and (pointer:fine){.service-card:hover .service-link{opacity:0.75}}
 
 /* ===== V3 TYPOGRAPHY (Branding Kit · Font Hierarchy · variation 2) =====
  Titles: Belleza Condensed look (-95 tracking) · Subtitles: Inter Bold · Body: Inter Regular */
@@ -280,9 +273,9 @@ h3,h4,.service-card h3,.value-item h4,.service-num,.section-label,.nav-links a,.
 .project-card{margin:0;aspect-ratio:4/3;background:#FAFAF8;border:1px solid var(--border-light);display:flex;align-items:center;justify-content:center;border-radius:3px}
 .project-card.tone{background:var(--brown)}
 .project-card .logo{max-width:64%;max-height:52%;object-fit:contain;transition:transform .6s cubic-bezier(.25,.46,.45,.94),opacity .4s}
-.project-card:hover .logo{transform:scale(1.07);opacity:.15}
+@media(hover:hover) and (pointer:fine){.project-card:hover .logo{opacity:.15}}
 .project-card .wm{font-size:32px;color:var(--brown);text-align:center;line-height:1;transition:transform .6s,opacity .4s}
-.project-card:hover .wm{opacity:.15;transform:scale(1.07)}
+@media(hover:hover) and (pointer:fine){.project-card:hover .wm{opacity:.15;}}
 .project-overlay{background:rgba(75,57,46,.94)!important;justify-content:center!important;align-items:flex-start;padding:28px}
 .project-name{font-size:28px!important;color:var(--cement)!important;line-height:1}
 .project-desc{opacity:.8!important;margin-top:10px;font-size:13px!important}
@@ -290,14 +283,13 @@ h3,h4,.service-card h3,.value-item h4,.service-num,.section-label,.nav-links a,.
 @media(max-width:1024px){.projects-masonry{grid-template-columns:repeat(2,1fr)!important}}
 @media(max-width:640px){.projects-masonry{grid-template-columns:1fr!important}}
 .duo{display:flex;align-items:center;gap:14px;width:80%;justify-content:center}.duo .logo{max-width:42%;max-height:90px}.duo span{color:var(--camel);font-size:22px}
-.project-card:hover .duo{opacity:.15}.duo{transition:opacity .4s}
+@media(hover:hover) and (pointer:fine){.project-card:hover .duo{opacity:.15}}.duo{transition:opacity .4s}
 .studio-panel{border-radius:3px;display:flex;align-items:center;justify-content:center}
 .reel-modal{position:fixed;inset:0;z-index:300;background:rgba(244,242,238,.97);display:none;align-items:center;justify-content:center}
 .reel-modal.open{display:flex}.reel-inner{text-align:center;max-height:92vh}
 .reel-title{font-family:var(--title);font-size:34px;color:var(--brown);margin-bottom:18px;letter-spacing:-0.045em}
 .reel-row{display:flex;gap:20px;justify-content:center}.reel-row video{height:74vh;max-width:42vw;border-radius:4px;background:#161312}
 .reel-close{position:absolute;top:22px;right:32px;font-size:40px;background:none;border:none;color:var(--brown);cursor:pointer;line-height:1}
-body{cursor:auto}.cursor,.cursor-follower{display:none}
 @media(max-width:640px){.reel-row{flex-direction:column;overflow:auto;max-height:80vh}.reel-row video{height:60vh;max-width:90vw}}
 /* FLIPBOOK */
 .fb-modal{position:fixed;inset:0;z-index:400;background:#EAE8E4;display:none;flex-direction:column;align-items:center;justify-content:center;padding:70px 24px 40px}
@@ -306,11 +298,11 @@ body{cursor:auto}.cursor,.cursor-follower{display:none}
 .fb-title{font-family:var(--title);font-size:22px;letter-spacing:.04em;color:var(--brown)}
 .fb-actions{display:flex;align-items:center;gap:20px}
 .fb-dl{background:var(--brown);color:var(--white);padding:11px 22px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;border-radius:2px;text-decoration:none;font-family:'Inter',sans-serif}
-.fb-dl:hover{background:var(--camel);color:var(--text-primary)}
+@media(hover:hover) and (pointer:fine){.fb-dl:hover{background:var(--camel);color:var(--text-primary)}}
 .fb-x{background:none;border:none;font-size:38px;line-height:1;color:var(--brown);cursor:pointer}
 .fb-stage{display:flex;align-items:center;gap:18px;width:100%;justify-content:center}
-.fb-arrow{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:1px solid rgba(75,57,46,.3);background:#FAFAF8;color:var(--brown);font-size:20px;cursor:pointer;transition:all .3s}
-.fb-arrow:hover{background:var(--brown);color:#fff}.fb-arrow:disabled{opacity:.25;pointer-events:none}
+.fb-arrow{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:1px solid rgba(75,57,46,.3);background:#FAFAF8;color:var(--brown);font-size:20px;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+@media(hover:hover) and (pointer:fine){.fb-arrow:hover{background:var(--brown);color:#fff}}.fb-arrow:disabled{opacity:.25;pointer-events:none}
 .fb-book{position:relative;width:min(80vw,1120px);aspect-ratio:16/9;perspective:2600px;transform-style:preserve-3d;opacity:0;transform:scale(.55) rotateY(24deg) translateX(-12%);transform-origin:left center;transition:transform 1.1s cubic-bezier(.22,.8,.25,1),opacity .7s}
 .fb-modal.open .fb-book{opacity:1;transform:none}
 .fb-page{position:absolute;inset:0;transform-origin:left center;transition:transform 1s cubic-bezier(.45,.05,.2,1);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:2px 5px 5px 2px;overflow:hidden}
@@ -329,16 +321,16 @@ body{cursor:auto}.cursor,.cursor-follower{display:none}
 .hl-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
 .hl-card{position:relative;overflow:hidden;border-radius:6px;height:min(68vh,640px);cursor:pointer;background:var(--bg-deep)}
 .hl-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.hl-card:hover video{transform:scale(1.06)}
+
 .hl-card .lg{position:absolute;left:50%;top:44%;z-index:3;width:46%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.85);opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);background:rgba(250,250,248,.94);border-radius:50%;display:grid;place-items:center;padding:7%;box-shadow:0 20px 60px rgba(22,19,18,.3);pointer-events:none}
 .hl-card .lg img{position:static!important;width:100%;height:100%;object-fit:contain;transform:none!important}
-.hl-card:hover .lg{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media(hover:hover) and (pointer:fine){.hl-card:hover .lg{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .hl-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(22,19,18,.82))}
 .hl-card .t{position:absolute;left:26px;right:26px;bottom:24px;z-index:2;color:#FAFAF8}
 .hl-card .t small{display:block;font:600 10px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
 .hl-card .t b{display:block;font:400 clamp(28px,3vw,44px)/1 'Belleza',serif;letter-spacing:-.045em}
 .hl-card .t span{display:inline-block;margin-top:14px;font:600 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid rgba(250,250,248,.6);padding-bottom:4px;transition:padding .3s}
-.hl-card:hover .t span{padding-right:14px}
+@media(hover:hover) and (pointer:fine){.hl-card:hover .t span{padding-right:14px}}
 .hl-card .n{position:absolute;top:20px;left:24px;z-index:2;font:600 11px Inter,sans-serif;letter-spacing:.2em;color:#FAFAF8;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 @media(max-width:860px){.hl{padding:50px 22px}.hl-grid{grid-template-columns:1fr}.hl-card{height:420px}}
 
@@ -352,14 +344,10 @@ body>section:not(#home):nth-of-type(2){margin-top:0}
 
 #ld{position:fixed;inset:0;z-index:9999;overflow:hidden;background:var(--dark);cursor:pointer}
 #ld .brg-pin{height:100%;position:relative}
-#ld.exit{animation:liftCurtain .88s cubic-bezier(.76,0,.22,1) both}
+#ld.exit{animation:liftCurtain .42s cubic-bezier(.76,0,.22,1) both}
 @keyframes liftCurtain{to{clip-path:inset(0 0 100% 0)}from{clip-path:inset(0 0 0 0)}}
 html.opening{overflow:hidden;scrollbar-gutter:stable}
 html.opening:not(.entering) #home .hero-title .ln>span{animation-play-state:paused}
-html.opening:not(.entering) #home :is(.hero-actions,.hero-cap,.hero-eyebrow){opacity:0;transform:translateY(12px)}
-html.entering #home :is(.hero-actions,.hero-cap,.hero-eyebrow){animation:homeIn .7s .32s both}
-html.entering #home .hero-cap{animation-delay:.48s}
-@keyframes homeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#ld{display:none}#home .hero-title .ln>span{animation:none!important;transform:none!important}#heroFlow{display:none}}
 </style>
 <style>#the-studio{overflow-x:clip}
@@ -404,7 +392,8 @@ body>div.marquee-section{margin-top:0;border-radius:0;box-shadow:none;padding:30
 .stg-i h3{font:400 30px/1.1 'Belleza',serif;letter-spacing:-.02em;color:var(--stg-ink,#4B392E);margin:10px 0}
 .stg-i p{font:400 15px/1.6 Inter,sans-serif;color:#5A4A3C;margin:0 0 18px}
 .stg-go{background:var(--brown);color:var(--cement);border:0;border-radius:40px;padding:13px 22px;font:600 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.stg-go span{display:inline-block;transition:transform .3s}.stg-go:hover span{transform:translateX(5px)}
+.stg-go span{display:inline-block;transition:transform .3s}
+@media(hover:hover) and (pointer:fine){.stg-go:hover span{transform:translateX(5px)}}
 .stg-bar{position:absolute;right:6vw;top:124px;width:120px;height:2px;background:rgba(75,57,46,.15)}
 .stg-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--brown)}
 @media(max-width:860px){
@@ -445,7 +434,7 @@ body>div.marquee-section{margin-top:0;border-radius:0;box-shadow:none;padding:30
 .hs-track{display:flex;gap:28px;padding:0 6vw 0 2vw;will-change:transform}
 .hs-card{flex:none;width:clamp(220px,21vw,320px);padding:0;border:0;background:none;cursor:pointer;text-align:left}
 .hs-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(.92)}
-.hs-card:hover img{transform:translateY(-6px);filter:none}
+@media(hover:hover) and (pointer:fine){.hs-card:hover img{filter:none}}
 .hs-card span{display:block;margin-top:12px;font:600 10px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--brown)}
 .hs-card:nth-child(even){margin-top:70px}
 .hs-bar{position:absolute;left:6vw;bottom:8vh;width:120px;height:2px;background:rgba(75,57,46,.15)}
@@ -477,27 +466,27 @@ body>div.marquee-section{margin-top:0;border-radius:0;box-shadow:none;padding:30
 .sc-head h2{font:400 clamp(44px,6vw,96px)/.95 'Belleza',serif;letter-spacing:-.04em;color:var(--brown);margin:12px 0 0}
 .sc-head p{font:400 16px/1.6 Inter,sans-serif;color:var(--text-secondary);margin:0}
 .sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 28px}
-.sc-t{display:block;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit;text-decoration:none;opacity:1;transform:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.sc-t.pre{opacity:0;transform:translateY(40px)}
+.sc-t{display:block;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit;text-decoration:none;opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.sc-t.pre{opacity:0;transform:translateY(20px)}
 .sc-full{grid-column:1/-1}
 .sc-im{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;overflow:hidden;border-radius:6px;background:var(--bg-mid)}
 .sc-full .sc-im{aspect-ratio:21/9}
 .sc-half .sc-im{aspect-ratio:4/5}
 .sc-im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.sc-t:hover .sc-im img{transform:scale(1.04)}
+
 .sc-im video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.sc-t:hover .sc-im video{transform:scale(1.04)}
+
 .sc-im>img,.sc-im>video{scale:1.14;translate:0 var(--sy,0px);will-change:translate}
 @media(prefers-reduced-motion:reduce){.sc-im>img,.sc-im>video{scale:1;translate:none}}
 .sc-im>video{scale:1!important;translate:none!important;object-position:center}
 .sc-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:16px}
 .sc-cap b{font:400 clamp(24px,2.4vw,34px)/1.1 'Belleza',serif;letter-spacing:-.03em;color:var(--brown);transition:transform .5s}
-.sc-t:hover .sc-cap b{transform:translateX(6px)}
+@media(hover:hover) and (pointer:fine){.sc-t:hover .sc-cap b{transform:translateX(6px)}}
 .sc-cap small{font:500 13px Inter,sans-serif;color:var(--text-muted)}
 .sc-more .sc-im{background:var(--brown);place-items:center}
 .sc-more em{font:400 clamp(30px,3.4vw,52px)/1.05 'Belleza',serif;font-style:normal;letter-spacing:-.03em;color:#F4F2EE;padding:0 12%;text-align:center}
 .sc-more em i{font-style:normal;display:inline-block;transition:transform .5s;color:var(--camel)}
-.sc-more:hover em i{transform:translateX(10px)}
+@media(hover:hover) and (pointer:fine){.sc-more:hover em i{transform:translateX(10px)}}
 #depth.sc{background:var(--brown)!important}
 #depth .sc-head{border-bottom-color:rgba(244,242,238,.16)}
 #depth .sc-head h2,#depth .sc-cap b,#depth .sc-brief strong{color:#F4F2EE}
@@ -506,15 +495,15 @@ body>div.marquee-section{margin-top:0;border-radius:0;box-shadow:none;padding:30
 #depth .sc-brief{border-right-color:rgba(244,242,238,.14)}
 #depth .sc-steps>span{border-top-color:rgba(244,242,238,.14);color:#F4F2EE}
 #depth .sc-btn{background:var(--camel);color:var(--brown)}
-#depth .sc-btn:hover{background:#F4F2EE;color:var(--brown)}
+@media(hover:hover) and (pointer:fine){#depth .sc-btn:hover{background:#F4F2EE;color:var(--brown)}}
 #depth .sc-head h2 .w{display:inline-block;overflow:hidden;padding-bottom:.08em;vertical-align:top}
-#depth .sc-head h2 i{font-style:normal;display:inline-block;transform:translateY(105%);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d),opacity .5s var(--d)}
+#depth .sc-head h2 i{font-style:normal;display:inline-block;transform:translateY(105%);opacity:0;transition:transform 0.45s cubic-bezier(.2,.8,.2,1) var(--d),opacity 0.25s var(--d)}
 #depth .sc-head.on h2 i{transform:none;opacity:1}
-#depth .sc-head small,#depth .sc-head p{opacity:0;transform:translateY(14px);transition:opacity .7s .2s,transform .9s .2s cubic-bezier(.2,.8,.2,1)}
+#depth .sc-head small,#depth .sc-head p{opacity:0;transform:translateY(14px);transition:opacity 0.35s 0.1s,transform 0.45s 0.1s cubic-bezier(.2,.8,.2,1)}
 #depth .sc-head.on small,#depth .sc-head.on p{opacity:1;transform:none}
-#depth .sc-brief small,#depth .sc-brief strong,#depth .sc-bp,#depth .sc-steps{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+#depth .sc-brief small,#depth .sc-brief strong,#depth .sc-bp,#depth .sc-steps{opacity:0;transform:translateY(18px);transition:opacity 0.35s ease,transform 0.45s cubic-bezier(.2,.8,.2,1)}
 #depth .sc-t.in .sc-brief small,#depth .sc-t.in .sc-brief strong,#depth .sc-t.in .sc-bp,#depth .sc-t.in .sc-steps{opacity:1;transform:none}
-#depth .sc-t.in .sc-brief strong{transition-delay:.1s}#depth .sc-t.in .sc-bp{transition-delay:.2s}#depth .sc-t.in .sc-steps{transition-delay:.3s}
+#depth .sc-t.in .sc-brief strong{transition-delay:0.05s}#depth .sc-t.in .sc-bp{transition-delay:0.1s}#depth .sc-t.in .sc-steps{transition-delay:0.15s}
 @media(max-width:860px){#depth .sc-brief{border-top-color:rgba(244,242,238,.14)}}
 @media(prefers-reduced-motion:reduce){#depth .sc-head h2 i,#depth .sc-head small,#depth .sc-head p,#depth .sc-brief small,#depth .sc-brief strong,#depth .sc-bp,#depth .sc-steps{opacity:1;transform:none;transition:none}}
 #depth .sc-im{background:transparent}
@@ -554,7 +543,6 @@ body>div.marquee-section{margin-top:0;border-radius:0;box-shadow:none;padding:30
 
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
 
-#depth .sc-t:hover .sc-im img,#depth .sc-t:hover .sc-im video{transform:scale(1.05)}
 
 #depth .sc-split .sc-im{clip-path:none}
 
@@ -563,15 +551,15 @@ body>div.marquee-section{margin-top:0;border-radius:0;box-shadow:none;padding:30
 .sc-stick{display:block}
 .sc-btn{justify-self:center;display:inline-flex;align-items:center;gap:10px;background:var(--brown);color:#F4F2EE;border-radius:40px;padding:15px 28px;font:600 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s}
 .sc-btn span{display:inline-block;transition:transform .3s}
-.sc-btn:hover{background:var(--camel);color:var(--text-primary)}
-.sc-btn:hover span{transform:translateX(5px)}
-@media(min-width:861px) and (prefers-reduced-motion:no-preference){#depth .sc-tall{height:var(--th,260vh)}#depth .sc-tall .sc-stick{position:sticky;top:100px}}
+@media(hover:hover) and (pointer:fine){.sc-btn:hover{background:var(--camel);color:var(--text-primary)}}
+@media(hover:hover) and (pointer:fine){.sc-btn:hover span{transform:translateX(5px)}}
+@media(min-width:861px) and (prefers-reduced-motion:no-preference){#depth .sc-tall{height:var(--th,192vh)}#depth .sc-tall .sc-stick{position:sticky;top:100px}}
 </style>
 
 <style>
 @media(max-width:860px) and (prefers-reduced-motion:no-preference){
- #meaning{height:230vh!important;height:230svh!important}
- #bridge{height:190vh!important;height:190svh!important}
+ #meaning{height:205vh!important;height:205svh!important}
+ #bridge{height:175vh!important;height:175svh!important}
 }
 @media(max-width:620px){
  .stg-w{font-size:16.5vw!important}
@@ -596,7 +584,8 @@ function setLetters(w){
    if(a.matches('.nav-logo img,.story-logo,.brg-logo,#ppRailLogo,.footer-brand img')){a.src=art;if(a.matches('.brg-logo'))a.style.filter='brightness(0) invert(1)'}
  },true);
  const still=matchMedia('(prefers-reduced-motion: reduce)');
- if(still.matches||(location.hash&&location.hash!=='#home')){intro.remove();return}
+ let seen=false;try{seen=sessionStorage.getItem('karusIntro')==='1';sessionStorage.setItem('karusIntro','1')}catch(e){}
+ if(seen||still.matches||(location.hash&&location.hash!=='#home')){intro.remove();return}
  root.classList.add('opening');
  let raf,guard;
  function finish(){
@@ -605,7 +594,7 @@ function setLetters(w){
  }
  function key(e){if(['Escape','Tab','Enter',' '].includes(e.key))finish()}
  addEventListener('keydown',key);intro.addEventListener('click',finish);
- still.addEventListener?.('change',finish);guard=setTimeout(finish,6500);
+ still.addEventListener?.('change',finish);guard=setTimeout(finish,4000);
  document.addEventListener('DOMContentLoaded',async()=>{
    if(!intro.isConnected)return;
    const pin=document.getElementById('introLayout').content.firstElementChild.cloneNode(true);
@@ -617,11 +606,11 @@ function setLetters(w){
    if(!intro.isConnected)return;
    const start=performance.now(),cl=x=>Math.min(1,Math.max(0,x));
    function frame(now){
-     const t=now-start,p=cl(t/3470),a=cl(p/.4),b=cl((p-.35)/.45),eb=b<.5?4*b*b*b:1-Math.pow(-2*b+2,3)/2;
+     const t=now-start,p=cl(t/1735),a=cl(p/.4),b=cl((p-.35)/.45),eb=b<.5?4*b*b*b:1-Math.pow(-2*b+2,3)/2;
      intro.style.setProperty('--a',a.toFixed(3));disc.style.setProperty('--r',(eb*Math.hypot(innerWidth,innerHeight)/2*1.03).toFixed(1)+'px');
      w1.classList.toggle('on',t>55);
      w2.classList.toggle('on',b>.5);logo.classList.toggle('on',b>.75);
-     if(t<3650){raf=requestAnimationFrame(frame);return}
+     if(t<1825){raf=requestAnimationFrame(frame);return}
      intro.classList.add('exit');root.classList.add('entering');
      intro.addEventListener('animationend',e=>{if(e.animationName==='liftCurtain')finish()});
    }
@@ -629,8 +618,6 @@ function setLetters(w){
  },{once:true});
 })();
 </script>
-<div class="cursor" id="cursor"></div>
-<div class="cursor-follower" id="cursorFollower"></div>
 
 <!-- NAV -->
 <nav id="navbar">
@@ -655,22 +642,11 @@ function setLetters(w){
     <div class="hero-logo-watermark" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);width:min(520px,70vw);pointer-events:none;z-index:1;opacity:0.06">
       <img loading="lazy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1NCAyMDYgMzE3IDE3NCIgZmlsbD0iIzRiMzkyZSI+PHBhdGggZD0iTTM4NS4xLDMzMC44NWMtNS4xMS0yLjE2LTkuOTItNS4yNy0xNC4xNy05LjMzLS4yNy0uMjYtLjU0LS41Mi0uODEtLjc4LTIuNDUtMi40Ni00LjU5LTUuMTMtNi4zOS03Ljk2LS42OS0xLjA4LTEuMzMtMi4xOC0xLjkyLTMuMy0zLjQzLTYuNDgtNS4yNS0xMy42LTUuNDQtMjAuNzYtLjEyLTQuNDMuMzctOC44NywxLjUtMTMuMiwyLjM0Ljk5LDQuNjIsMi4xOCw2LjgxLDMuNThoMGMyLjU4LDEuNjQsNS4wNCwzLjU2LDcuMzQsNS43NSw1LjgsNS41Myw5Ljg4LDEyLjIsMTIuMjIsMTkuMzIuMjIuNjYuNDIsMS4zMi42LDEuOTkuMTkuNy4zNywxLjM5LjUzLDIuMSwxLjczLDcuNDMsMS42MywxNS4xOS0uMjksMjIuNloiLz48cGF0aCBkPSJNMzQ0LjE1LDMwMy45NmMtNC44Ni0yLjY2LTkuMzQtNi4yMy0xMy4xNi0xMC43LTQuNjEtNS4zOC03Ljc5LTExLjQ5LTkuNTktMTcuODktMi43MS05LjYyLTIuMjctMTkuODcsMS4xOC0yOS4xOCw0Ljg3LDIuNjYsOS4zNCw2LjIzLDEzLjE2LDEwLjY5LDMuOTUsNC42MSw2Ljg2LDkuNzcsOC43NCwxNS4xOCwzLjYyLDEwLjM4LDMuNDUsMjEuNjktLjMyLDMxLjlaIi8+PHBhdGggZD0iTTM4OS43LDI1NS42NmMtNS4xNywyLTEwLjc5LDMuMDktMTYuNjcsMy4xMi0xLjA3LDAtMi4xMy0uMDMtMy4xOS0uMS0xLjE2LS4wNy0yLjMyLS4xOC0zLjQ3LS4zNS0xNC44OS0yLjAzLTI3LjU5LTExLjAzLTM0LjY3LTIzLjYyLDUuMTctMS45OSwxMC44LTMuMDksMTYuNjctMy4xMSw3LjM4LS4wMywxNC4zOCwxLjY0LDIwLjYyLDQuNjQsNC44MywyLjMzLDkuMjIsNS40NSwxMi45Niw5LjIxLDMuMDIsMy4wMiw1LjY0LDYuNDYsNy43NCwxMC4yMVoiLz48cGF0aCBkPSJNNDM1LjI0LDI4OC40M2MtNS4wMiwyLjM2LTEwLjU1LDMuODYtMTYuNCw0LjMxLTUuMTEuMzktMTAuMDktLjA0LTE0LjgxLTEuMTktMS43MS0uNDItMy40LS45My01LjAzLTEuNTMtMS40NC0uNTItMi44NC0xLjExLTQuMi0xLjc4LTcuNjctMy42OC0xNC4yMy05LjQtMTguOTMtMTYuNSw1LjAyLTIuMzYsMTAuNTUtMy44NiwxNi40MS00LjMuNjktLjA1LDEuMzgtLjA5LDIuMDctLjExLDUuNjktLjE5LDExLjE5LjY0LDE2LjMyLDIuMzQuODguMjksMS43Ni42LDIuNjIuOTUsOC45NywzLjU2LDE2LjY0LDkuODEsMjEuOTYsMTcuODNaIi8+PHBhdGggZD0iTTQzOC45LDM0OS40MmMtMy4wOS0uMzctNi4xOS0xLjA1LTkuMjMtMi4wNi0yLjM3LS43OC00LjctMS43Ni02Ljk4LTIuOTUtNS4xNC0yLjY2LTkuNTctNi4xNC0xMy4yMy0xMC4yLTcuNTctOC4zNy0xMS44NS0xOS4xOC0xMi4xNi0zMC4zMyw1LjUxLjY2LDEwLjk5LDIuMywxNi4yMSw1LjAxLDcuNjIsMy45NiwxMy43MSw5LjcyLDE4LjAxLDE2LjQ4LDIuNDEsMy43OCw0LjI2LDcuODgsNS41MSwxMi4xNiwxLjEyLDMuODUsMS43Niw3Ljg1LDEuODcsMTEuODlaIi8+PHBhdGggZD0iTTI2OC43LDI4OS4wMmMtLjE0LDcuMTYtMS45LDE0LjMtNS4yNiwyMC44LS41OCwxLjEzLTEuMjIsMi4yNC0xLjksMy4zMi0xLjc4LDIuODQtMy44OCw1LjUzLTYuMzMsOC4wMS0uMjYuMjctLjUzLjUzLS43OS43OS00LjIxLDQuMS04Ljk5LDcuMjUtMTQuMDgsOS40NS0xLjk5LTcuMzktMi4xNS0xNS4xNS0uNDktMjIuNi4xNS0uNzEuMzMtMS40LjUxLTIuMS4xOC0uNjYuMzgtMS4zMy41OS0xLjk5LDIuMjgtNy4xNCw2LjMtMTMuODQsMTIuMDUtMTkuNDMsMi4yOC0yLjIyLDQuNzItNC4xNiw3LjI5LTUuODJoMGMyLjE3LTEuNDIsNC40NS0yLjYzLDYuNzgtMy42NCwxLjE2LDQuMzIsMS42OSw4Ljc1LDEuNjIsMTMuMThaIi8+PHBhdGggZD0iTTMwMy41NSwyNzUuMzdjLTEuNzMsNi40MS00Ljg2LDEyLjU2LTkuNDIsMTcuOTctMy43OSw0LjUtOC4yMyw4LjExLTEzLjA3LDEwLjgxLTMuODYtMTAuMTctNC4xMy0yMS40OC0uNi0zMS44OSwxLjgzLTUuNDMsNC42OS0xMC42MSw4LjYtMTUuMjUsMy43OS00LjUsOC4yMi04LjExLDEzLjA2LTEwLjgxLDMuNTQsOS4yOSw0LjA2LDE5LjUzLDEuNDMsMjkuMTdaIi8+PHBhdGggZD0iTTI5Mi44OSwyMzQuODFjLTYuOTcsMTIuNjUtMTkuNTgsMjEuNzYtMzQuNDYsMjMuOTItMS4xNC4xNy0yLjMuMy0zLjQ3LjM4LTEuMDUuMDgtMi4xMS4xMi0zLjE5LjEyLTUuODcuMDMtMTEuNS0xLjAyLTE2LjY5LTIuOTcsMi4wNy0zLjc3LDQuNjYtNy4yMyw3LjY1LTEwLjI4LDMuNzItMy43OSw4LjA3LTYuOTUsMTIuODktOS4zMiw2LjIxLTMuMDUsMTMuMTktNC43OCwyMC41OC00LjgyLDUuODctLjAzLDExLjUsMS4wMiwxNi42OSwyLjk3WiIvPjxwYXRoIGQ9Ik0yNDkuMDcsMjcyLjIxYy00LjY0LDcuMTUtMTEuMTUsMTIuOTItMTguNzksMTYuNjctMS4zNS42OC0yLjc1LDEuMjgtNC4xOCwxLjgxLTEuNjQuNjItMy4zMSwxLjE0LTUuMDMsMS41OC00LjcxLDEuMTktOS42OCwxLjY3LTE0Ljc5LDEuMzItNS44Ni0uNC0xMS40LTEuODYtMTYuNDQtNC4xNyw1LjI0LTguMDYsMTIuODYtMTQuMzgsMjEuOC0xOC4wMi44Ni0uMzUsMS43My0uNjcsMi42Mi0uOTcsNS4xMi0xLjc0LDEwLjYxLTIuNjIsMTYuMjktMi40OC42OS4wMiwxLjM4LjA1LDIuMDguMDksNS44Ny4zOSwxMS40LDEuODUsMTYuNDUsNC4xNloiLz48cGF0aCBkPSJNMjExLjczLDMwOS42OWM1LjE5LTIuNzUsMTAuNjYtNC40NCwxNi4xNi01LjE1LS4yMiwxMS4xNS00LjQxLDIyLTExLjksMzAuNDQtMy42Myw0LjA5LTguMDMsNy42LTEzLjEzLDEwLjMxLTIuMjcsMS4yMS00LjYsMi4yMS02Ljk2LDMuMDEtMy4wMywxLjA0LTYuMTIsMS43NC05LjIxLDIuMTQuMDgtNC4wNC42OS04LjA0LDEuNzctMTEuOSwxLjIxLTQuMjksMy4wMy04LjQsNS40LTEyLjIxLDQuMjQtNi44MSwxMC4yNy0xMi42MSwxNy44Ny0xNi42NFoiLz48cGF0aCBkPSJNMjMwLjI3LDI4OC44OGMtMS4zNS42OC0yLjc1LDEuMjgtNC4xOCwxLjgxLTEuNjQuNjItMy4zMSwxLjE0LTUuMDMsMS41OC00LjcxLDEuMTktOS42OCwxLjY3LTE0Ljc5LDEuMzItNS44Ni0uNC0xMS40LTEuODYtMTYuNDQtNC4xNyw1LjI0LTguMDYsMTIuODYtMTQuMzgsMjEuOC0xOC4wMi44Ni0uMzUsMS43My0uNjcsMi42Mi0uOTcsNS4xMi0xLjc0LDEwLjYxLTIuNjIsMTYuMjktMi40OC42OS4wMiwxLjM4LjA1LDIuMDguMDksNS44Ny4zOSwxMS40LDEuODUsMTYuNDUsNC4xNi00LjY0LDcuMTUtMTEuMTUsMTIuOTItMTguNzksMTYuNjdaIi8+PHBhdGggZD0iTTI2Ny4wOCwyNzUuODRjMS4xNiw0LjMyLDEuNjksOC43NSwxLjYyLDEzLjE4LS4xNCw3LjE2LTEuOSwxNC4zLTUuMjYsMjAuOC0uNTgsMS4xMy0xLjIyLDIuMjQtMS45LDMuMzItMS43OCwyLjg0LTMuODgsNS41My02LjMzLDguMDEtLjI2LjI3LS41My41My0uNzkuNzktNC4yMSw0LjEtOC45OSw3LjI1LTE0LjA4LDkuNDUtMS45OS03LjM5LTIuMTUtMTUuMTUtLjQ5LTIyLjYuMTUtLjcxLjMzLTEuNC41MS0yLjEuMTgtLjY2LjM4LTEuMzMuNTktMS45OSwyLjI4LTcuMTQsNi4zLTEzLjg0LDEyLjA1LTE5LjQzLDIuMjgtMi4yMiw0LjcyLTQuMTYsNy4yOS01LjgyaDBjMi4xNy0xLjQyLDQuNDUtMi42Myw2Ljc4LTMuNjRaIi8+PHBhdGggZD0iTTI1OC40MiwyNTguNzNjLTEuMTQuMTctMi4zLjMtMy40Ny4zOC0xLjA1LjA4LTIuMTEuMTItMy4xOS4xMi01Ljg3LjAzLTExLjUtMS4wMi0xNi42OS0yLjk3LDIuMDctMy43Nyw0LjY2LTcuMjMsNy42NS0xMC4yOCwzLjcyLTMuNzksOC4wNy02Ljk1LDEyLjg5LTkuMzIsNi4yMS0zLjA1LDEzLjE5LTQuNzgsMjAuNTgtNC44Miw1Ljg3LS4wMywxMS41LDEuMDIsMTYuNjksMi45Ny02Ljk3LDEyLjY1LTE5LjU4LDIxLjc2LTM0LjQ2LDIzLjkyWiIvPjxwYXRoIGQ9Ik0zMDIuMTIsMjQ2LjE5YzMuNTQsOS4yOSw0LjA2LDE5LjUzLDEuNDMsMjkuMTctMS43Myw2LjQxLTQuODYsMTIuNTYtOS40MiwxNy45Ny0zLjc5LDQuNS04LjIzLDguMTEtMTMuMDcsMTAuODEtMy44Ni0xMC4xNy00LjEzLTIxLjQ4LS42LTMxLjg5LDEuODMtNS40Myw0LjY5LTEwLjYxLDguNi0xNS4yNSwzLjc5LTQuNSw4LjIyLTguMTEsMTMuMDYtMTAuODFaIi8+PHBhdGggZD0iTTM0NC40NywyNzIuMDZjMy42MiwxMC4zOCwzLjQ1LDIxLjY5LS4zMiwzMS45LTQuODYtMi42Ni05LjM0LTYuMjMtMTMuMTYtMTAuNy00LjYxLTUuMzgtNy43OS0xMS40OS05LjU5LTE3Ljg5LTIuNzEtOS42Mi0yLjI3LTE5Ljg3LDEuMTgtMjkuMTgsNC44NywyLjY2LDkuMzQsNi4yMywxMy4xNiwxMC42OSwzLjk1LDQuNjEsNi44Niw5Ljc3LDguNzQsMTUuMThaIi8+PHBhdGggZD0iTTM2Ni4zNywyNTguMzRjLTE0Ljg5LTIuMDMtMjcuNTktMTEuMDMtMzQuNjctMjMuNjIsNS4xNy0xLjk5LDEwLjgtMy4wOSwxNi42Ny0zLjExLDcuMzgtLjAzLDE0LjM4LDEuNjQsMjAuNjIsNC42NCw0LjgzLDIuMzMsOS4yMiw1LjQ1LDEyLjk2LDkuMjEsMy4wMiwzLjAyLDUuNjQsNi40Niw3Ljc0LDEwLjIxLTUuMTcsMi0xMC43OSwzLjA5LTE2LjY3LDMuMTItMS4wNywwLTIuMTMtLjAzLTMuMTktLjEtMS4xNi0uMDctMi4zMi0uMTgtMy40Ny0uMzVaIi8+PHBhdGggZD0iTTM4NS4zOSwzMDguMjVjMS43Myw3LjQzLDEuNjMsMTUuMTktLjI5LDIyLjYtNS4xMS0yLjE2LTkuOTItNS4yNy0xNC4xNy05LjMzLS4yNy0uMjYtLjU0LS41Mi0uODEtLjc4LTIuNDUtMi40Ni00LjU5LTUuMTMtNi4zOS03Ljk2LS42OS0xLjA4LTEuMzMtMi4xOC0xLjkyLTMuMy0zLjQzLTYuNDgtNS4yNS0xMy42LTUuNDQtMjAuNzYtLjEyLTQuNDMuMzctOC44NywxLjUtMTMuMiwyLjM0Ljk5LDQuNjIsMi4xOCw2LjgxLDMuNThoMGMyLjU4LDEuNjQsNS4wNCwzLjU2LDcuMzQsNS43NSw1LjgsNS41Myw5Ljg4LDEyLjIsMTIuMjIsMTkuMzIuMjIuNjYuNDIsMS4zMi42LDEuOTkuMTkuNy4zNywxLjM5LjUzLDIuMVoiLz48cGF0aCBkPSJNMzk4Ljk5LDI5MC4wMmMtMS40NC0uNTItMi44NC0xLjExLTQuMi0xLjc4LTcuNjctMy42OC0xNC4yMy05LjQtMTguOTMtMTYuNSw1LjAyLTIuMzYsMTAuNTUtMy44NiwxNi40MS00LjMuNjktLjA1LDEuMzgtLjA5LDIuMDctLjExLDUuNjktLjE5LDExLjE5LjY0LDE2LjMyLDIuMzQuODguMjksMS43Ni42LDIuNjIuOTUsOC45NywzLjU2LDE2LjY0LDkuODEsMjEuOTYsMTcuODMtNS4wMiwyLjM2LTEwLjU1LDMuODYtMTYuNCw0LjMxLTUuMTEuMzktMTAuMDktLjA0LTE0LjgxLTEuMTktMS43MS0uNDItMy40LS45My01LjAzLTEuNTNaIi8+PHBhdGggZD0iTTQzNy4wMywzMzcuNTNjMS4xMiwzLjg1LDEuNzYsNy44NSwxLjg3LDExLjg5LTMuMDktLjM3LTYuMTktMS4wNS05LjIzLTIuMDYtMi4zNy0uNzgtNC43LTEuNzYtNi45OC0yLjk1LTUuMTQtMi42Ni05LjU3LTYuMTQtMTMuMjMtMTAuMi03LjU3LTguMzctMTEuODUtMTkuMTgtMTIuMTYtMzAuMzMsNS41MS42NiwxMC45OSwyLjMsMTYuMjEsNS4wMSw3LjYyLDMuOTYsMTMuNzEsOS43MiwxOC4wMSwxNi40OCwyLjQxLDMuNzgsNC4yNiw3Ljg4LDUuNTEsMTIuMTZaIi8+PHBhdGggZD0iTTQ1OC45NCwzMzEuMTRjLTEuODYtNi4zNy00LjYxLTEyLjQzLTguMTYtMTguMDEtMS4xMi0xLjc2LTIuMzEtMy40Ni0zLjU3LTUuMWwyMS42NS0xMC4xNS0xNC42LTIyLjA1Yy03Ljk0LTExLjk4LTE5LjItMjEuMTItMzIuNTUtMjYuNDMtMS4yNy0uNS0yLjU4LS45Ny0zLjg4LTEuNC0yLjQyLS44LTQuODktMS40Ny03LjM5LTJsLS44NS0xLjUxYy0zLjEyLTUuNTUtNi45OS0xMC42NS0xMS40Ny0xNS4xNS01LjYxLTUuNjItMTIuMDgtMTAuMjEtMTkuMjMtMTMuNjUtOS42LTQuNjItMTkuOS02Ljk0LTMwLjYxLTYuOS04LjUzLjA0LTE2Ljg2LDEuNi0yNC43Nyw0LjY0bC0xMS4xOCw0LjMtMTEuNDQtNC4yOGMtNy45Mi0yLjk3LTE2LjI2LTQuNDYtMjQuNzktNC40Mi0xMC43Mi4wNS0yMC45OSwyLjQ1LTMwLjU1LDcuMTUtNy4xMywzLjUxLTEzLjU1LDguMTYtMTkuMDksMTMuODItNC40Nyw0LjU0LTguMjksOS42OC0xMS4zNiwxNS4yNWwtLjgzLDEuNTJjLTIuNS41NS00Ljk1LDEuMjQtNy4zMywyLjA1LTEuMzQuNDUtMi42NS45NC0zLjkxLDEuNDYtMTMuMzEsNS40Mi0yNC40OSwxNC42Ni0zMi4zMywyNi43MWwtMTQuNDEsMjIuMTcsMjEuNzQsOS45NmMtMS4yNCwxLjY1LTIuNDIsMy4zNy0zLjUyLDUuMTMtMy41MSw1LjYyLTYuMiwxMS43MS04LjAxLDE4LjExLTEuNjIsNS43Ni0yLjUsMTEuNy0yLjYyLDE3LjY0bC0uNTEsMjYuNDIsMjYuMjEtMy4zNGM0LjY2LS41OSw5LjI2LTEuNjcsMTMuNjctMy4xNiwzLjUyLTEuMiw3LTIuNzEsMTAuMzItNC40NywzLjcxLTEuOTcsNy4yMS00LjI1LDEwLjQ3LTYuODFsMS4xMyw0LjIxLDI0LjI0LTEwLjVjNy43OC0zLjM3LDE0LjgyLTguMSwyMC45My0xNC4wMy40Mi0uNDEuODMtLjgzLDEuMTYtMS4xNywxLjAxLTEuMDMsMS45OS0yLjA5LDIuOTMtMy4xN2wxNy43NC05Ljg5YzcuMzgtNC4xMywxMy45Mi05LjUyLDE5LjQxLTE2LjA1LjM0LS40LjY4LS44MSwxLTEuMjIuMzUuNDQuNzIuODcsMS4wOCwxLjMsNS41NSw2LjQ3LDEyLjEyLDExLjgxLDE5LjU1LDE1Ljg3bDE3LjgyLDkuNzNjLjkzLDEuMDYsMS45LDIuMDksMi44OSwzLjA4LjQxLjQxLjgzLjgyLDEuMjUsMS4yMiw2LjE1LDUuODksMTMuMjMsMTAuNTUsMjEuMDQsMTMuODZsMjQuMzMsMTAuMjksMS4xLTQuMjNjMy4yOCwyLjU0LDYuOCw0Ljc5LDEwLjUzLDYuNzIsMy4zMywxLjc0LDYuODIsMy4yLDEwLjMyLDQuMzYsNC40NSwxLjQ4LDkuMDcsMi41MSwxMy43MywzLjA3bDI2LjI0LDMuMTEtLjc0LTI2LjQyYy0uMTctNS45NC0xLjEtMTEuODctMi43OC0xNy42NFpNNDM3LjYxLDM2MC4zOWMtMy44OC0uNDYtNy43MS0xLjMyLTExLjQxLTIuNTUtMi45Mi0uOTYtNS44Mi0yLjE4LTguNi0zLjYzLTYuMTktMy4yMi0xMS42OC03LjQ1LTE2LjMyLTEyLjU5LTIuMS0yLjMxLTMuOTctNC43OS01LjY1LTcuMzdsLTMuMDYsMTEuNzYtMTEuNzctNC45OGMtNi40OS0yLjc1LTEyLjM3LTYuNjItMTcuNDktMTEuNTItLjM0LS4zMy0uNjktLjY2LTEuMDItMS0yLjk1LTIuOTUtNS42MS02LjI2LTcuODYtOS43OS0uOS0xLjQxLTEuNzEtMi44MS0yLjQyLTQuMTdsLTEuOTQsNS4yMy0xMS4yMS02LjEzYy02LjE3LTMuMzctMTEuNjQtNy44MS0xNi4yNS0xMy4yLTQuMzctNS4xLTcuNzQtMTAuNzgtMTAuMTEtMTYuOTQtMi4zMSw2LjE1LTUuNjMsMTEuODMtOS45MywxNi45NS00LjU3LDUuNDMtMTAsOS45MS0xNi4xNCwxMy4zNGwtMTEuMTcsNi4yMi0xLjk3LTUuMjFjLS42OCwxLjMzLTEuNDksMi43Ni0yLjM4LDQuMi0yLjIyLDMuNTUtNC44NSw2Ljg4LTcuODEsOS44OS0uMy4zMS0uNjQuNjQtLjk4Ljk3LTUuMDgsNC45NC0xMC45Myw4Ljg3LTE3LjM5LDExLjY3bC0xMS43Myw1LjA5LTMuMTYtMTEuNzRjLTEuNjYsMi42MS0zLjUyLDUuMS01LjU4LDcuNDMtNC42LDUuMTctMTAuMDUsOS40NS0xNi4yMiwxMi43My0yLjc2LDEuNDctNS42NSwyLjcyLTguNTgsMy43MS0zLjY3LDEuMjUtNy41LDIuMTQtMTEuMzYsMi42NGwtMTIuNjksMS42MS4yNS0xMi43OGMuMDktNC45NC44Mi05Ljg4LDIuMTgtMTQuNjgsMS41LTUuMzIsMy43NS0xMC4zOSw2LjY2LTE1LjA2LDQuMDQtNi40OCw5LjMzLTEyLjA5LDE1LjU0LTE2LjUyLTUuMTItLjgzLTEwLjA4LTIuMzQtMTQuODEtNC41bC0xMS42My01LjMzLDYuOTgtMTAuNzNjNi41Mi0xMC4wMywxNS44MS0xNy43MSwyNi44OS0yMi4yMywxLjA0LS40MiwyLjEzLS44MywzLjI1LTEuMiwzLjYxLTEuMjQsNy4zNS0yLjEsMTEuMTQtMi41OWwzLjU1LTYuNDVjMi41Ni00LjY1LDUuNzQtOC45MSw5LjQ1LTEyLjY5LDQuNjEtNC43MSw5Ljk2LTguNTgsMTUuODktMTEuNSw3Ljk0LTMuOSwxNi40OC01LjksMjUuNC01Ljk0LDE2LjgzLS4wOCwyOC45NCw0Ljg5LDM2LjE5LDE5Ljc2LDcuMDktMTUuMDMsMTkuMDgtMTkuOTIsMzUuOTktMjAsOC45MS0uMDQsMTcuNDgsMS44OSwyNS40NSw1LjczLDUuOTUsMi44NywxMS4zNCw2LjY4LDE2LDExLjM2LDMuNzMsMy43NCw2Ljk1LDcuOTgsOS41NSwxMi42bDMuNiw2LjQyYzMuODEuNDYsNy41NSwxLjMsMTEuMiwyLjUsMS4wOS4zNiwyLjE4Ljc2LDMuMjMsMS4xNywxMS4xMSw0LjQxLDIwLjQ3LDEyLjAyLDI3LjA4LDIxLjk5bDcuMDcsMTAuNjctMTEuNTgsNS40M2MtNC43MSwyLjItOS42NiwzLjc2LTE0Ljc2LDQuNjMsNi4yNCw0LjM4LDExLjU4LDkuOTQsMTUuNjcsMTYuMzksMi45Niw0LjY0LDUuMjQsOS42OCw2LjgsMTQuOTgsMS4zOSw0LjgsMi4xNyw5LjczLDIuMzEsMTQuNjdsLjM1LDEyLjc5LTEyLjY5LTEuNTFaIi8+PHBhdGggZD0iTTIxMS43MywzMDkuNjljNS4xOS0yLjc1LDEwLjY2LTQuNDQsMTYuMTYtNS4xNS0uMjIsMTEuMTUtNC40MSwyMi0xMS45LDMwLjQ0LTMuNjMsNC4wOS04LjAzLDcuNi0xMy4xMywxMC4zMS0yLjI3LDEuMjEtNC42LDIuMjEtNi45NiwzLjAxLTMuMDMsMS4wNC02LjEyLDEuNzQtOS4yMSwyLjE0LjA4LTQuMDQuNjktOC4wNCwxLjc3LTExLjksMS4yMS00LjI5LDMuMDMtOC40LDUuNC0xMi4yMSw0LjI0LTYuODEsMTAuMjctMTIuNjEsMTcuODctMTYuNjRaIi8+PHBhdGggZD0iTTIzMC4yNywyODguODhjLTEuMzUuNjgtMi43NSwxLjI4LTQuMTgsMS44MS0xLjY0LjYyLTMuMzEsMS4xNC01LjAzLDEuNTgtNC43MSwxLjE5LTkuNjgsMS42Ny0xNC43OSwxLjMyLTUuODYtLjQtMTEuNC0xLjg2LTE2LjQ0LTQuMTcsNS4yNC04LjA2LDEyLjg2LTE0LjM4LDIxLjgtMTguMDIuODYtLjM1LDEuNzMtLjY3LDIuNjItLjk3LDUuMTItMS43NCwxMC42MS0yLjYyLDE2LjI5LTIuNDguNjkuMDIsMS4zOC4wNSwyLjA4LjA5LDUuODcuMzksMTEuNCwxLjg1LDE2LjQ1LDQuMTYtNC42NCw3LjE1LTExLjE1LDEyLjkyLTE4Ljc5LDE2LjY3WiIvPjxwYXRoIGQ9Ik0yNjcuMDgsMjc1Ljg0YzEuMTYsNC4zMiwxLjY5LDguNzUsMS42MiwxMy4xOC0uMTQsNy4xNi0xLjksMTQuMy01LjI2LDIwLjgtLjU4LDEuMTMtMS4yMiwyLjI0LTEuOSwzLjMyLTEuNzgsMi44NC0zLjg4LDUuNTMtNi4zMyw4LjAxLS4yNi4yNy0uNTMuNTMtLjc5Ljc5LTQuMjEsNC4xLTguOTksNy4yNS0xNC4wOCw5LjQ1LTEuOTktNy4zOS0yLjE1LTE1LjE1LS40OS0yMi42LjE1LS43MS4zMy0xLjQuNTEtMi4xLjE4LS42Ni4zOC0xLjMzLjU5LTEuOTksMi4yOC03LjE0LDYuMy0xMy44NCwxMi4wNS0xOS40MywyLjI4LTIuMjIsNC43Mi00LjE2LDcuMjktNS44MmgwYzIuMTctMS40Miw0LjQ1LTIuNjMsNi43OC0zLjY0WiIvPjxwYXRoIGQ9Ik0yNTEuNzcsMjU5LjIzYy01Ljg3LjAzLTExLjUtMS4wMi0xNi42OS0yLjk3LDIuMDctMy43Nyw0LjY2LTcuMjMsNy42NS0xMC4yOCwzLjcyLTMuNzksOC4wNy02Ljk1LDEyLjg5LTkuMzIsNi4yMS0zLjA1LDEzLjE5LTQuNzgsMjAuNTgtNC44Miw1Ljg3LS4wMywxMS41LDEuMDIsMTYuNjksMi45Ny02Ljk3LDEyLjY1LTE5LjU4LDIxLjc2LTM0LjQ2LDIzLjkyLTEuMTQuMTctMi4zLjMtMy40Ny4zOC0xLjA1LjA4LTIuMTEuMTItMy4xOS4xMloiLz48cGF0aCBkPSJNMzAyLjEyLDI0Ni4xOWMzLjU0LDkuMjksNC4wNiwxOS41MywxLjQzLDI5LjE3LTEuNzMsNi40MS00Ljg2LDEyLjU2LTkuNDIsMTcuOTctMy43OSw0LjUtOC4yMyw4LjExLTEzLjA3LDEwLjgxLTMuODYtMTAuMTctNC4xMy0yMS40OC0uNi0zMS44OSwxLjgzLTUuNDMsNC42OS0xMC42MSw4LjYtMTUuMjUsMy43OS00LjUsOC4yMi04LjExLDEzLjA2LTEwLjgxWiIvPjxwYXRoIGQ9Ik0zNDQuNDcsMjcyLjA2YzMuNjIsMTAuMzgsMy40NSwyMS42OS0uMzIsMzEuOS00Ljg2LTIuNjYtOS4zNC02LjIzLTEzLjE2LTEwLjctNC42MS01LjM4LTcuNzktMTEuNDktOS41OS0xNy44OS0yLjcxLTkuNjItMi4yNy0xOS44NywxLjE4LTI5LjE4LDQuODcsMi42Niw5LjM0LDYuMjMsMTMuMTYsMTAuNjksMy45NSw0LjYxLDYuODYsOS43Nyw4Ljc0LDE1LjE4WiIvPjxwYXRoIGQ9Ik0zMzEuNywyMzQuNzJjNS4xNy0xLjk5LDEwLjgtMy4wOSwxNi42Ny0zLjExLDcuMzgtLjAzLDE0LjM4LDEuNjQsMjAuNjIsNC42NCw0LjgzLDIuMzMsOS4yMiw1LjQ1LDEyLjk2LDkuMjEsMy4wMiwzLjAyLDUuNjQsNi40Niw3Ljc0LDEwLjIxLTUuMTcsMi0xMC43OSwzLjA5LTE2LjY3LDMuMTItMS4wNywwLTIuMTMtLjAzLTMuMTktLjEtMS4xNi0uMDctMi4zMi0uMTgtMy40Ny0uMzUtMTQuODktMi4wMy0yNy41OS0xMS4wMy0zNC42Ny0yMy42MloiLz48cGF0aCBkPSJNMzg1LjM5LDMwOC4yNWMxLjczLDcuNDMsMS42MywxNS4xOS0uMjksMjIuNi01LjExLTIuMTYtOS45Mi01LjI3LTE0LjE3LTkuMzMtLjI3LS4yNi0uNTQtLjUyLS44MS0uNzgtMi40NS0yLjQ2LTQuNTktNS4xMy02LjM5LTcuOTYtLjY5LTEuMDgtMS4zMy0yLjE4LTEuOTItMy4zLTMuNDMtNi40OC01LjI1LTEzLjYtNS40NC0yMC43Ni0uMTItNC40My4zNy04Ljg3LDEuNS0xMy4yLDIuMzQuOTksNC42MiwyLjE4LDYuODEsMy41OGgwYzIuNTgsMS42NCw1LjA0LDMuNTYsNy4zNCw1Ljc1LDUuOCw1LjUzLDkuODgsMTIuMiwxMi4yMiwxOS4zMi4yMi42Ni40MiwxLjMyLjYsMS45OS4xOS43LjM3LDEuMzkuNTMsMi4xWiIvPjxwYXRoIGQ9Ik0zOTguOTksMjkwLjAyYy0xLjQ0LS41Mi0yLjg0LTEuMTEtNC4yLTEuNzgtNy42Ny0zLjY4LTE0LjIzLTkuNC0xOC45My0xNi41LDUuMDItMi4zNiwxMC41NS0zLjg2LDE2LjQxLTQuMy42OS0uMDUsMS4zOC0uMDksMi4wNy0uMTEsNS42OS0uMTksMTEuMTkuNjQsMTYuMzIsMi4zNC44OC4yOSwxLjc2LjYsMi42Mi45NSw4Ljk3LDMuNTYsMTYuNjQsOS44MSwyMS45NiwxNy44My01LjAyLDIuMzYtMTAuNTUsMy44Ni0xNi40LDQuMzEtNS4xMS4zOS0xMC4wOS0uMDQtMTQuODEtMS4xOS0xLjcxLS40Mi0zLjQtLjkzLTUuMDMtMS41M1oiLz48cGF0aCBkPSJNNDM4LjksMzQ5LjQyYy0zLjA5LS4zNy02LjE5LTEuMDUtOS4yMy0yLjA2LTIuMzctLjc4LTQuNy0xLjc2LTYuOTgtMi45NS01LjE0LTIuNjYtOS41Ny02LjE0LTEzLjIzLTEwLjItNy41Ny04LjM3LTExLjg1LTE5LjE4LTEyLjE2LTMwLjMzLDUuNTEuNjYsMTAuOTksMi4zLDE2LjIxLDUuMDEsNy42MiwzLjk2LDEzLjcxLDkuNzIsMTguMDEsMTYuNDgsMi40MSwzLjc4LDQuMjYsNy44OCw1LjUxLDEyLjE2LDEuMTIsMy44NSwxLjc2LDcuODUsMS44NywxMS44OVoiLz48cGF0aCBkPSJNMjI3LjksMzA0LjU0Yy0uMjIsMTEuMTUtNC40MSwyMi0xMS45LDMwLjQ0LTMuNjMsNC4wOS04LjAzLDcuNi0xMy4xMywxMC4zMS0yLjI3LDEuMjEtNC42LDIuMjEtNi45NiwzLjAxLTMuMDMsMS4wNC02LjEyLDEuNzQtOS4yMSwyLjE0LjA4LTQuMDQuNjktOC4wNCwxLjc3LTExLjksMS4yMS00LjI5LDMuMDMtOC40LDUuNC0xMi4yMSw0LjI0LTYuODEsMTAuMjctMTIuNjEsMTcuODctMTYuNjQsNS4xOS0yLjc1LDEwLjY2LTQuNDQsMTYuMTYtNS4xNVoiLz48cGF0aCBkPSJNNDY4LjY0LDM3Ny40aDBzLS4xMS0uMDEtLjExLS4wMWMuMDQsMCwuMDcuMDEuMTEuMDFaIi8+PC9zdmc+" alt="" style="width:100%;height:auto">
     </div>
-    <div class="hero-line"></div>
-    <div class="hero-line"></div>
-    <div class="hero-circle"></div>
-    <div class="hero-circle"></div>
-    <div class="hero-circle"></div>
-    <div class="hero-dot" style="top:18%;left:14%;animation-delay:0.4s"></div>
-    <div class="hero-dot" style="top:62%;left:84%;animation-delay:1.1s"></div>
-    <div class="hero-dot" style="top:38%;left:88%;animation-delay:0.7s"></div>
-    <div class="hero-dot" style="top:78%;left:22%;animation-delay:1.9s"></div>
-    <div class="hero-dot" style="top:14%;left:72%;animation-delay:1.4s"></div>
-    <div class="hero-dot" style="top:50%;left:8%;animation-delay:2.3s"></div>
   </div>
   <div class="hero-content" id="heroContent">
-    <div class="hero-eyebrow reveal">Cairo &nbsp;·&nbsp; UAE &nbsp;·&nbsp; Saudi Arabia (Soon)</div>
+    <div class="hero-eyebrow">Cairo &nbsp;·&nbsp; UAE &nbsp;·&nbsp; Saudi Arabia (Soon)</div>
     <h1 class="hero-title"><span class="ln"><span>Turning</span></span><span class="ln"><span><span class="avant">Avant-Garde</span></span></span><span class="ln"><span><span class="sand">Ideas</span> Into</span></span><span class="ln"><span>Visual <span class="sand">Showcases</span>.</span></span></h1>
-    <div class="hero-actions reveal reveal-delay-3">
+    <div class="hero-actions">
       <a href="#projects" class="btn-primary">
         View Our Work
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -711,8 +687,8 @@ function setLetters(w){
 body>section#depth.sc{margin-top:0;border-radius:0;box-shadow:none}
 @media(max-width:860px){.brg{height:240vh}.brg-w{font-size:17vw}}
 @media(prefers-reduced-motion:reduce){.brg{height:auto}.brg-pin{position:relative;height:auto}.brg-light{display:none}.brg-disc{position:relative;clip-path:none;padding:120px 22px}.brg-w i,.brg-logo,.brg-cap{opacity:1;transform:none}.brg-ring,.brg-sym{display:none}}
-#meaning{height:420vh;height:420svh}
-#bridge{height:310vh;height:310svh}
+#meaning{height:260vh;height:260svh}
+#bridge{height:205vh;height:205svh}
 #bridge .concept-light h2{position:relative;margin:0;color:var(--brown);font:400 min(8.7vw,19vh,156px)/1.12 Belleza,Georgia,serif;letter-spacing:-.05em;white-space:nowrap}
 @media(max-width:620px){#bridge .concept-light h2{font-size:9vw}}
 @media(prefers-reduced-motion:reduce){#bridge .concept-light{position:relative;padding:90px 0}}
@@ -791,10 +767,10 @@ if(still){[W2,C2].forEach(e=>e.classList.add('on'))}else{
 }
 </script>
 <!-- PROJECTS -->
-<section id="depth" class="sc" aria-label="Flagship Projects"><div class="sc-in"><div class="sc-head"><div><small>Showcase</small><h2>Flagship Projects</h2></div><p>A few files we are proud of: retail builds, brand systems and campaigns, each made with the client from first sketch to the finished thing. Open any one to see the full work.</p></div><div class="sc-grid"><div role="link" tabindex="0" class="sc-t sc-half sc-tall" data-project="Reachuals × Sunglass Hut" aria-label="Open the Sunglass Hut case file"><span class="sc-stick"><span class="sc-split"><span class="sc-brief"><span><small>Reachuals × Sunglass Hut · Retail</small><strong>A charm bar, designed and built for the store floor.</strong><span class="sc-bp">Sunglass Hut wanted a reason for shoppers to stop, play and personalise. We designed a charm bar unit, produced and installed it in store, then ran it live with branded pouches and styling at the counter.</span></span><span class="sc-steps"><span class="on"><i>01</i>Charm bar unit design</span><span><i>02</i>Production and in-store installation</span><span><i>03</i>Branded giveaways and pouches</span><span><i>04</i>Live activation</span></span></span><span class="sc-im seq"><img width="638" height="1110" class="on cut" data-s="0" loading="lazy" decoding="async" src="assets/sc/sh-render.webp" alt="Sunglass Hut charm bar design"><img width="1125" height="1500" data-s="1" src="assets/new/sh-unit.jpg" alt="The charm bar unit, built" loading="lazy"><img width="1125" height="1500" data-s="1" src="assets/new/sh-bar.jpg" alt="Charms, chains and trays on the unit" loading="lazy"><img width="900" height="1200" data-s="1" src="assets/a59-d75801ab87.jpg" alt="The charm bar in store" loading="lazy"><img width="900" height="1200" data-s="2" src="assets/a60-f4588d06ef.jpg" alt="Charms, chains and branded pouches" loading="lazy"><img width="900" height="1200" data-s="3" src="assets/a61-870dfe8d28.jpg" alt="Live activation at the counter" loading="lazy"></span></span><span class="sc-cap"><b>Sunglass Hut</b><small>Charm bar · design, production and install</small></span></span></div><div role="link" tabindex="0" class="sc-t sc-half sc-tall" style="--th:210vh" data-project="Mint by EGBank" aria-label="Open the Mint by EGBank case file"><span class="sc-stick"><span class="sc-split"><span class="sc-brief"><span><small>Mint by EGBank · Branding Academy</small><strong>The Power of Branding, a workshop for 17 startups from Cycle 14.</strong><span class="sc-bp">Mint by EGBank brought us in to show their community why a brand is an asset, not an expense. We shaped a tailored workshop around their audience and delivered it in person for 17 startups from Cycle 14.</span></span><span class="sc-steps"><span class="on"><i>01</i>Announcement visuals</span><span><i>02</i>Workshop concept and delivery</span><span><i>03</i>Branding academy curriculum</span></span></span><span class="sc-im seq"><img width="960" height="1200" class="on" data-s="0" loading="lazy" decoding="async" src="assets/a64-4bb64ab9d8.jpg" alt="Mint by EGBank partnership announcement"><img width="800" height="534" data-s="1" src="assets/sc/mint-p7_1126.jpg" alt="Workshop day: what is branding?" loading="lazy"><img width="800" height="534" data-s="1" src="assets/sc/mint-p7_1129.jpg" alt="The Cycle 14 cohort with the Karus team" loading="lazy"><img width="800" height="534" data-s="1" src="assets/sc/mint-p8_1139.jpg" alt="Workshop day, Cycle 14" loading="lazy"><img width="800" height="534" data-s="2" src="assets/sc/mint-p9_1168.jpg" alt="Hands-on branding exercise" loading="lazy"></span></span><span class="sc-cap"><b>Mint by EGBank</b><small>Branding academy · Cycle 14</small></span></span></div><div role="link" tabindex="0" class="sc-t sc-half sc-tall" style="--th:340vh" data-project="Stellar Estates" aria-label="Open the Stellar Estates case file"><span class="sc-stick"><span class="sc-split"><span class="sc-brief"><span><small>Stellar Estates · Real Estate</small><strong>Unlocking excellence in real estate.</strong><span class="sc-bp">We refined the Stellar Estates mark so it holds clean at any size, carried it across their brand applications, then ran their social media and designed their landing page.</span></span><span class="sc-steps"><span class="on"><i>01</i>Branding refinement</span><span><i>02</i>Brand applications</span><span><i>03</i>Social media management</span><span><i>04</i>Landing page design</span></span></span><span class="sc-im seq"><img width="2660" height="3433" class="on cut" data-s="0" loading="lazy" decoding="async" src="assets/sc/stellar-logo-hd.webp" alt="Stellar Estates logo refinement"><img width="3886" height="987" class="cut" data-s="0" src="assets/sc/stellar-lockup-hd.webp" alt="Stellar Estates horizontal lockup" loading="lazy"><img width="2200" height="1466" data-s="1" src="assets/sc/stellar-office.webp" alt="Office reception branded with the Stellar Estates mark" loading="lazy"><img width="2400" height="1623" class="cut" data-s="1" src="assets/sc/stellar-notebook.webp" alt="Notebook, pen and logo stickers" loading="lazy"><img width="1986" height="1494" class="cut" data-s="1" src="assets/sc/stellar-calendar.webp" alt="Desk calendar" loading="lazy"><img width="1945" height="1733" class="cut" data-s="1" src="assets/sc/stellar-idcard.webp" alt="Staff ID card and lanyard" loading="lazy"><img width="1360" height="840" class="cut" data-s="1" src="assets/sc/stellar-cap.webp" alt="Branded cap" loading="lazy"><img width="1080" height="1080" data-s="2" src="assets/a51-540e739d8c.jpg" alt="Social post: Seazen North Coast" loading="lazy"><img width="1080" height="1080" data-s="2" src="assets/a52-b362d0054e.jpg" alt="Social post: rental options campaign" loading="lazy"><img width="979" height="677" class="cut" data-s="3" src="assets/sc/stellar-laptop.webp" alt="Landing page design on desktop" loading="lazy"></span></span><span class="sc-cap"><b>Stellar Estates</b><small>Branding · social media · landing page</small></span></span></div><div role="link" tabindex="0" class="sc-t sc-half sc-tall" style="--th:280vh" data-project="Takhzin" aria-label="Open the Takhzin case file"><span class="sc-stick"><span class="sc-split"><span class="sc-brief"><span><small>Takhzin · Shipping &amp; Warehousing</small><strong>Smart storage, swift deliveries.</strong><span class="sc-bp">Takhzin stores and moves goods for businesses across Egypt. We built their identity from the mark up, then carried it across their stationery, packaging, fleet and warehouse facade.</span></span><span class="sc-steps"><span class="on"><i>01</i>Brand identity</span><span><i>02</i>Stationery suite</span><span><i>03</i>Packaging</span><span><i>04</i>Fleet and outdoor branding</span></span></span><span class="sc-im seq"><img width="2400" height="1920" class="on" data-s="0" src="assets/sc/takhzin-facade.webp" alt="Takhzin warehouse facade branding" loading="lazy"><img width="1829" height="1345" class="cut" data-s="0" src="assets/sc/takhzin-card.webp" alt="Takhzin business card" loading="lazy"><img width="2080" height="1862" class="cut" data-s="1" src="assets/sc/takhzin-flyer.webp" alt="Long flyer: Smart Storage, Swift Deliveries" loading="lazy"><img width="1946" height="1572" class="cut" data-s="2" src="assets/sc/takhzin-mailer.webp" alt="Branded mailer box" loading="lazy"><img width="2400" height="1749" class="cut" data-s="3" src="assets/sc/takhzin-truck.webp" alt="Truck wrap" loading="lazy"><img width="2400" height="1920" data-s="3" src="assets/sc/takhzin-billboard.webp" alt="Billboard: We make shipping big stuff easy" loading="lazy"><img width="1874" height="1874" data-s="3" src="assets/sc/takhzin-container.webp" alt="Container sign and campaign line" loading="lazy"></span></span><span class="sc-cap"><b>Takhzin</b><small>Brand identity · stationery · packaging · outdoor</small></span></span></div><div role="link" tabindex="0" class="sc-t sc-half sc-tall" style="--th:170vh" data-project="Candle Couture" aria-label="Open the Candle Couture case file"><span class="sc-stick"><span class="sc-split"><span class="sc-brief"><span><small>Candle Couture · Lifestyle &amp; Gifting</small><strong>Lighting up your occasions.</strong><span class="sc-bp">We create Candle Couture's social content, direct the shoots behind it and run the paid campaigns that put each collection in front of the right people.</span></span><span class="sc-steps"><span class="on"><i>01</i>Social media content creation</span><span><i>02</i>Shoot direction</span><span><i>03</i>Media buying</span></span></span><span class="sc-im seq"><img width="1200" height="1200" class="on cut" data-s="0" loading="lazy" decoding="async" src="assets/sc/candles.webp" alt="Campaign visual: the quote collection"><img width="1200" height="1200" data-s="1" src="assets/a63-bf76ae6077.jpg" alt="Campaign visual: Go Shawty" loading="lazy"></span></span><span class="sc-cap"><b>Candle Couture</b><small>Social media · shoot direction</small></span></span></div><a class="sc-btn" href="#projects">Explore all our work <span>&rarr;</span></a></div></div></section>
+<section id="depth" class="sc" aria-label="Flagship Projects"><div class="sc-in"><div class="sc-head"><div><small>Showcase</small><h2>Flagship Projects</h2></div><p>A few files we are proud of: retail builds, brand systems and campaigns, each made with the client from first sketch to the finished thing. Open any one to see the full work.</p></div><div class="sc-grid"><div role="link" tabindex="0" class="sc-t sc-half sc-tall" data-project="Reachuals × Sunglass Hut" aria-label="Open the Sunglass Hut case file"><span class="sc-stick"><span class="sc-split"><span class="sc-brief"><span><small>Reachuals × Sunglass Hut · Retail</small><strong>A charm bar, designed and built for the store floor.</strong><span class="sc-bp">Sunglass Hut wanted a reason for shoppers to stop, play and personalise. We designed a charm bar unit, produced and installed it in store, then ran it live with branded pouches and styling at the counter.</span></span><span class="sc-steps"><span class="on"><i>01</i>Charm bar unit design</span><span><i>02</i>Production and in-store installation</span><span><i>03</i>Branded giveaways and pouches</span><span><i>04</i>Live activation</span></span></span><span class="sc-im seq"><img width="638" height="1110" class="on cut" data-s="0" loading="lazy" decoding="async" src="assets/sc/sh-render.webp" alt="Sunglass Hut charm bar design"><img width="1125" height="1500" data-s="1" src="assets/new/sh-unit.jpg" alt="The charm bar unit, built" loading="lazy"><img width="1125" height="1500" data-s="1" src="assets/new/sh-bar.jpg" alt="Charms, chains and trays on the unit" loading="lazy"><img width="900" height="1200" data-s="1" src="assets/a59-d75801ab87.jpg" alt="The charm bar in store" loading="lazy"><img width="900" height="1200" data-s="2" src="assets/a60-f4588d06ef.jpg" alt="Charms, chains and branded pouches" loading="lazy"><img width="900" height="1200" data-s="3" src="assets/a61-870dfe8d28.jpg" alt="Live activation at the counter" loading="lazy"></span></span><span class="sc-cap"><b>Sunglass Hut</b><small>Charm bar · design, production and install</small></span></span></div><div role="link" tabindex="0" class="sc-t sc-half sc-tall" style="--th:210vh" data-project="Mint by EGBank" aria-label="Open the Mint by EGBank case file"><span class="sc-stick"><span class="sc-split"><span class="sc-brief"><span><small>Mint by EGBank · Branding Academy</small><strong>The Power of Branding, a workshop for 17 startups from Cycle 14.</strong><span class="sc-bp">Mint by EGBank brought us in to show their community why a brand is an asset, not an expense. We shaped a tailored workshop around their audience and delivered it in person for 17 startups from Cycle 14.</span></span><span class="sc-steps"><span class="on"><i>01</i>Announcement visuals</span><span><i>02</i>Workshop concept and delivery</span><span><i>03</i>Branding academy curriculum</span></span></span><span class="sc-im seq"><img width="960" height="1200" class="on" data-s="0" loading="lazy" decoding="async" src="assets/a64-4bb64ab9d8.jpg" alt="Mint by EGBank partnership announcement"><video data-s="1" data-s2="2" data-w="3" src="assets/sc/mint-workshop.mp4" poster="assets/sc/mint-workshop-poster.jpg" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Film of the workshop day: the speakers, the audience and the discussion"></video></span></span><span class="sc-cap"><b>Mint by EGBank</b><small>Branding academy · Cycle 14</small></span></span></div><div role="link" tabindex="0" class="sc-t sc-half sc-tall" style="--th:260vh" data-project="Stellar Estates" aria-label="Open the Stellar Estates case file"><span class="sc-stick"><span class="sc-split"><span class="sc-brief"><span><small>Stellar Estates · Real Estate</small><strong>Unlocking excellence in real estate.</strong><span class="sc-bp">We refined the Stellar Estates mark so it holds clean at any size, carried it across their brand applications, then ran their social media and designed their landing page.</span></span><span class="sc-steps"><span class="on"><i>01</i>Branding refinement</span><span><i>02</i>Brand applications</span><span><i>03</i>Social media management</span><span><i>04</i>Landing page design</span></span></span><span class="sc-im seq"><img width="2660" height="3433" class="on cut" data-s="0" loading="lazy" decoding="async" src="assets/sc/stellar-logo-hd.webp" alt="Stellar Estates logo refinement"><img width="3886" height="987" class="cut" data-s="0" src="assets/sc/stellar-lockup-hd.webp" alt="Stellar Estates horizontal lockup" loading="lazy"><img width="2200" height="1466" data-s="1" src="assets/sc/stellar-office.webp" alt="Office reception branded with the Stellar Estates mark" loading="lazy"><img width="2400" height="1623" class="cut" data-s="1" src="assets/sc/stellar-notebook.webp" alt="Notebook, pen and logo stickers" loading="lazy"><img width="1986" height="1494" class="cut" data-s="1" src="assets/sc/stellar-calendar.webp" alt="Desk calendar" loading="lazy"><img width="1945" height="1733" class="cut" data-s="1" src="assets/sc/stellar-idcard.webp" alt="Staff ID card and lanyard" loading="lazy"><img width="1360" height="840" class="cut" data-s="1" src="assets/sc/stellar-cap.webp" alt="Branded cap" loading="lazy"><img width="1080" height="1080" data-s="2" src="assets/a51-540e739d8c.jpg" alt="Social post: Seazen North Coast" loading="lazy"><img width="1080" height="1080" data-s="2" src="assets/a52-b362d0054e.jpg" alt="Social post: rental options campaign" loading="lazy"><img width="979" height="677" class="cut" data-s="3" src="assets/sc/stellar-laptop.webp" alt="Landing page design on desktop" loading="lazy"></span></span><span class="sc-cap"><b>Stellar Estates</b><small>Branding · social media · landing page</small></span></span></div><div role="link" tabindex="0" class="sc-t sc-half sc-tall" style="--th:209vh" data-project="Takhzin" aria-label="Open the Takhzin case file"><span class="sc-stick"><span class="sc-split"><span class="sc-brief"><span><small>Takhzin · Shipping &amp; Warehousing</small><strong>Smart storage, swift deliveries.</strong><span class="sc-bp">Takhzin stores and moves goods for businesses across Egypt. We built their identity from the mark up, then carried it across their stationery, packaging, fleet and warehouse facade.</span></span><span class="sc-steps"><span class="on"><i>01</i>Brand identity</span><span><i>02</i>Stationery suite</span><span><i>03</i>Packaging</span><span><i>04</i>Fleet and outdoor branding</span></span></span><span class="sc-im seq"><img width="2400" height="1920" class="on" data-s="0" src="assets/sc/takhzin-facade.webp" alt="Takhzin warehouse facade branding" loading="lazy"><img width="1829" height="1345" class="cut" data-s="0" src="assets/sc/takhzin-card.webp" alt="Takhzin business card" loading="lazy"><img width="2080" height="1862" class="cut" data-s="1" src="assets/sc/takhzin-flyer.webp" alt="Long flyer: Smart Storage, Swift Deliveries" loading="lazy"><img width="1946" height="1572" class="cut" data-s="2" src="assets/sc/takhzin-mailer.webp" alt="Branded mailer box" loading="lazy"><img width="2400" height="1749" class="cut" data-s="3" src="assets/sc/takhzin-truck.webp" alt="Truck wrap" loading="lazy"><img width="2400" height="1920" data-s="3" src="assets/sc/takhzin-billboard.webp" alt="Billboard: We make shipping big stuff easy" loading="lazy"><img width="1874" height="1874" data-s="3" src="assets/sc/takhzin-container.webp" alt="Container sign and campaign line" loading="lazy"></span></span><span class="sc-cap"><b>Takhzin</b><small>Brand identity · stationery · packaging · outdoor</small></span></span></div><div role="link" tabindex="0" class="sc-t sc-half sc-tall" style="--th:130vh" data-project="Candle Couture" aria-label="Open the Candle Couture case file"><span class="sc-stick"><span class="sc-split"><span class="sc-brief"><span><small>Candle Couture · Lifestyle &amp; Gifting</small><strong>Lighting up your occasions.</strong><span class="sc-bp">We create Candle Couture's social content, direct the shoots behind it and run the paid campaigns that put each collection in front of the right people.</span></span><span class="sc-steps"><span class="on"><i>01</i>Social media content creation</span><span><i>02</i>Shoot direction</span><span><i>03</i>Media buying</span></span></span><span class="sc-im seq"><img width="1200" height="1200" class="on cut" data-s="0" loading="lazy" decoding="async" src="assets/sc/candles.webp" alt="Campaign visual: the quote collection"><img width="1200" height="1200" data-s="1" src="assets/a63-bf76ae6077.jpg" alt="Campaign visual: Go Shawty" loading="lazy"></span></span><span class="sc-cap"><b>Candle Couture</b><small>Social media · shoot direction</small></span></span></div><a class="sc-btn" href="#projects">Explore all our work <span>&rarr;</span></a></div></div></section>
 <script>
 (function(){return;var t=null;
-var P=[['Reachuals × Sunglass Hut','Sunglass Hut','Production · Retail','assets/new/sh-bar.jpg'],['Mint by EGBank','Mint by EGBank','Branding Academy','assets/a65-f30653b674.jpg'],['Stellar Estates','Stellar Estates','Branding · Social · Web','assets/a50-bbbd868ff2.jpg'],['Candle Couture','Candle Couture','Social Media','assets/a62-ad542f32b7.jpg'],['RO Farms','RO Farms','Branding · Photography','assets/a56-84105bac95.jpg']];
+var P=[['Reachuals × Sunglass Hut','Sunglass Hut','Production · Retail','assets/new/sh-bar.jpg'],['Mint by EGBank','Mint by EGBank','Branding Academy','assets/mint/room-1000.jpg'],['Stellar Estates','Stellar Estates','Branding · Social · Web','assets/a50-bbbd868ff2.jpg'],['Candle Couture','Candle Couture','Social Media','assets/a62-ad542f32b7.jpg'],['RO Farms','RO Farms','Branding · Photography','assets/a56-84105bac95.jpg']];
 t.innerHTML='';P.forEach(function(p){var b=document.createElement('button');b.className='hs-card';b.dataset.project=p[0];b.setAttribute('aria-label','Open the '+p[1]+' case file');
 b.innerHTML='<span class="im"><img loading="lazy" alt=""></span><span></span><small></small>';var im=b.querySelector('img');im.src=p[3];im.alt=p[1];b.children[1].textContent=p[1];b.querySelector('small').textContent=p[2];t.appendChild(b)});})();
 </script>
@@ -809,7 +785,7 @@ b.innerHTML='<span class="im"><img loading="lazy" alt=""></span><span></span><sm
 @media(min-width:861px){.hs{height:280vh}.hs-card{width:clamp(240px,24vw,340px)}}
 .hs-card .im{display:block;aspect-ratio:4/5;background:var(--white);border:1px solid var(--border-light);border-radius:6px;overflow:hidden;margin:0}
 .hs-card .im img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;border-radius:0}
-.hs-card:hover .im img{transform:scale(1.03)}
+
 .hs-card>span:not(.im){margin-top:14px}
 .hs-card small{display:block;margin-top:6px;font:400 12px Inter,sans-serif;color:var(--text-muted)}
 .hs-view{position:relative}
@@ -1145,27 +1121,6 @@ b.innerHTML='<span class="im"><img loading="lazy" alt=""></span><span></span><sm
 <div class="reel-modal" id="reelModal" aria-hidden="true"><button class="reel-close" id="reelClose" aria-label="Close">&times;</button><div class="reel-inner"><div class="reel-title">Kiko Milano &middot; Event Reels</div><div class="reel-row"><video controls playsinline preload="none" poster="assets/a26-99db88139a.jpg" src="assets/a21-dfdede4490.mp4"></video><video controls playsinline preload="none" poster="assets/a27-86a566c223.jpg" src="assets/a28-783d98ecd3.mp4"></video></div></div></div>
 <div class="fb-modal" id="fbModal" aria-hidden="true"><div class="fb-top"><div class="fb-title">KARÛS &middot; COMPANY PROFILE</div><div class="fb-actions"><a href="assets/Karus-Designs-Company-Profile-2027.pdf" download id="fbDownload" class="fb-dl">Download PDF</a><button id="fbClose" class="fb-x" aria-label="Close">&times;</button></div></div><div class="fb-stage"><button class="fb-arrow fb-prev" id="fbPrev" aria-label="Previous page">&#8592;</button><div class="fb-book" id="fbBook"><div class="fb-page" style="z-index:17"><img width="1900" height="1080" src="assets/new/profile-01.jpg" alt="Company profile page 1" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:16"><img width="1900" height="1080" src="assets/new/profile-02.jpg" alt="Company profile page 2" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:15"><img width="1900" height="1080" src="assets/new/profile-03.jpg" alt="Company profile page 3" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:14"><img width="1900" height="1080" src="assets/new/profile-04.jpg" alt="Company profile page 4" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:13"><img width="1900" height="1080" src="assets/new/profile-05.jpg" alt="Company profile page 5" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:12"><img width="1900" height="1080" src="assets/new/profile-06.jpg" alt="Company profile page 6" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:11"><img width="1900" height="1080" src="assets/new/profile-07.jpg" alt="Company profile page 7" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:10"><img width="1900" height="1080" src="assets/new/profile-08.jpg" alt="Company profile page 8" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:9"><img width="1900" height="1080" src="assets/new/profile-09.jpg" alt="Company profile page 9" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:8"><img width="1900" height="1080" src="assets/new/profile-10.jpg" alt="Company profile page 10" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:7"><img width="1900" height="1080" src="assets/new/profile-11.jpg" alt="Company profile page 11" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:6"><img width="1900" height="1080" src="assets/new/profile-12.jpg" alt="Company profile page 12" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:5"><img width="1900" height="1080" src="assets/new/profile-13.jpg" alt="Company profile page 13" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:4"><img width="1900" height="1080" src="assets/new/profile-14.jpg" alt="Company profile page 14" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:3"><img width="1900" height="1080" src="assets/new/profile-15.jpg" alt="Company profile page 15" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:2"><img width="1900" height="1080" src="assets/new/profile-16.jpg" alt="Company profile page 16" draggable="false" loading="lazy"><div class="fb-shade"></div></div><div class="fb-page" style="z-index:1"><img width="1900" height="1080" src="assets/new/profile-17.jpg" alt="Company profile page 17" draggable="false" loading="lazy"><div class="fb-shade"></div></div></div><button class="fb-arrow fb-next" id="fbNext" aria-label="Next page">&#8594;</button></div><div class="fb-count" id="fbCount">1 / 17</div></div>
 <script>
-// Custom cursor
-const cursor = document.getElementById('cursor');
-const follower = document.getElementById('cursorFollower');
-let mx = 0, my = 0, fx = 0, fy = 0;
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cursor.style.left = mx + 'px';
-  cursor.style.top = my + 'px';
-});
-(function animFollower() {
-  fx += (mx - fx) * 0.11;
-  fy += (my - fy) * 0.11;
-  follower.style.left = fx + 'px';
-  follower.style.top = fy + 'px';
-  requestAnimationFrame(animFollower);
-})();
-document.querySelectorAll('a, button, .dp-card, .project-card, .service-card, .filter-tab, .contact-info-item').forEach(el => {
-  el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); follower.classList.add('hover'); });
-  el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); follower.classList.remove('hover'); });
-});
-
 // Phone menu
 const nb=document.getElementById('navBurger');
 nb.addEventListener('click',()=>{const o=document.body.classList.toggle('nav-open');nb.setAttribute('aria-expanded',o);nb.setAttribute('aria-label',o?'Close menu':'Open menu')});
@@ -1179,13 +1134,6 @@ const revealObs = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-
-// Hero immediate reveal
-window.addEventListener('load', () => {
-  document.querySelectorAll('#heroContent .reveal').forEach((el, i) => {
-    setTimeout(() => el.classList.add('visible'), 250 + i * 160);
-  });
-});
 
 // Counter animation
 function animCounter(el, target) {
@@ -1268,8 +1216,8 @@ m.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 .pp-prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--brown);z-index:9}
 .pp-top{position:fixed;top:0;left:0;right:0;z-index:8;display:flex;justify-content:space-between;align-items:center;padding:22px 44px;pointer-events:none}
 .pp-top>*{pointer-events:auto}
-.pp-top button{background:rgba(244,242,238,.9);border:1px solid var(--border-camel);color:var(--brown);font:600 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:11px 20px;border-radius:40px;cursor:pointer;transition:all .3s;backdrop-filter:blur(8px)}
-.pp-top button:hover{background:var(--brown);color:var(--dark)}
+.pp-top button{background:rgba(244,242,238,.9);border:1px solid var(--border-camel);color:var(--brown);font:600 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:11px 20px;border-radius:40px;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease,transform .16s cubic-bezier(.23,1,.32,1);backdrop-filter:blur(8px)}
+@media(hover:hover) and (pointer:fine){.pp-top button:hover{background:var(--brown);color:var(--dark)}}
 .pp-top img{height:22px;opacity:.85}
 .pp-wrap{display:grid;grid-template-columns:minmax(340px,38%) 1fr;min-height:100vh}
 .pp-side{position:sticky;top:0;height:100vh;padding:120px 44px 44px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--border-light)}
@@ -1319,7 +1267,7 @@ m.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 .pp-nxt{display:block;width:100%;margin-top:70px;background:var(--brown);color:var(--dark);border:0;text-align:left;padding:64px 56px;cursor:pointer;position:relative;overflow:hidden}
 .pp-nxt small{display:block;font:600 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--camel);margin-bottom:14px}
 .pp-nxt b{font:400 clamp(40px,6vw,92px)/1 'Belleza',serif;letter-spacing:-.05em;display:inline-block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.pp-nxt:hover b{transform:translateX(22px)}
+@media(hover:hover) and (pointer:fine){.pp-nxt:hover b{transform:translateX(22px)}}
 .pp-nxt em{font-style:normal;font-size:40px;margin-left:24px;color:var(--camel)}
 .project-card{cursor:pointer}
 @media(max-width:860px){.pp-wrap{grid-template-columns:1fr}.pp-side{position:static;height:auto;padding:100px 22px 30px;border-right:0;gap:30px}.pp-plates{padding:10px 22px 0}.pp-top{padding:14px 18px}.pp-nxt{padding:44px 22px}}
@@ -1333,8 +1281,8 @@ m.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 #home .hero-eyebrow::before,#home .hero-eyebrow::after{display:none}
 #home .hero-title{font-size:clamp(56px,9.4vw,158px);line-height:.92;letter-spacing:-.045em;font-weight:700;margin-bottom:34px;text-align:left}
 #home .hero-title .ln{display:block;overflow:hidden;padding-bottom:.22em;margin-bottom:-.16em}
-#home .hero-title .ln>span{display:block;transform:translateY(110%);animation:lnUp 1.1s cubic-bezier(.2,.8,.2,1) forwards}
-#home .hero-title .ln:nth-child(2)>span{animation-delay:.12s}#home .hero-title .ln:nth-child(3)>span{animation-delay:.24s}#home .hero-title .ln:nth-child(4)>span{animation-delay:.36s}
+#home .hero-title .ln>span{display:block;transform:translateY(110%);animation:lnUp .9s cubic-bezier(.23,1,.32,1) forwards}
+#home .hero-title .ln:nth-child(2)>span{animation-delay:.1s}#home .hero-title .ln:nth-child(3)>span{animation-delay:.19s}#home .hero-title .ln:nth-child(4)>span{animation-delay:.27s}
 @keyframes lnUp{to{transform:none}}
 #home .hero-title .avant{color:#000}
 #home .hero-title .sand{color:var(--camel)}
@@ -1352,7 +1300,7 @@ m.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 #home .hero-actions{gap:16px}
 #home .hero-actions a{min-height:49px;justify-content:center}
 #home .hero-actions svg{transition:transform .35s ease}
-#home .hero-actions a:hover svg{transform:translateX(4px)}
+@media(hover:hover) and (pointer:fine){#home .hero-actions a:hover svg{transform:translateX(4px)}}
 #home .hero-cap{margin-top:20px}
 #home .hero-scroll{left:auto;right:5vw;bottom:6vh;opacity:.68;transform:none}
 #home .hero-dot{display:none}
@@ -1381,7 +1329,7 @@ m.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 .sv-row{display:grid;grid-template-columns:54px 1fr 30px;align-items:baseline;gap:6px;padding:22px 0;border-bottom:1px solid var(--border-light);cursor:pointer;transition:padding .5s cubic-bezier(.2,.7,.2,1)}
 .sv-row i{font:700 11px Inter,sans-serif;letter-spacing:.18em;color:var(--camel);font-style:normal}
 .sv-row h3{font-family:'Belleza',serif!important;font-weight:400;font-size:clamp(28px,3.6vw,54px);letter-spacing:-.045em;line-height:1;color:var(--text-muted);margin:0;transition:color .4s,transform .5s cubic-bezier(.2,.7,.2,1);text-transform:none!important}
-.sv-row .ar{font-size:20px;color:var(--brown);opacity:0;transform:translateX(-10px);transition:all .4s}
+.sv-row .ar{font-size:20px;color:var(--brown);opacity:0;transform:translateX(-10px);transition:background-color .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}
 .sv-row p{grid-column:2;max-height:0;overflow:hidden;opacity:0;margin:0;font:400 15px/1.6 Inter,sans-serif;color:var(--text-secondary);max-width:520px;transition:max-height .6s cubic-bezier(.2,.7,.2,1),opacity .5s,margin .5s}
 .sv-row.on{padding:30px 0}
 .sv-row.on h3{color:var(--brown);transform:translateX(8px)}
@@ -1392,8 +1340,11 @@ m.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTou
 .sv-stage>.on{opacity:1;transform:none}
 .sv-stage .lab{position:absolute;left:18px;bottom:16px;inset:auto auto 16px 18px;width:auto!important;height:auto!important;opacity:1!important;transform:none!important;z-index:3;font:600 10px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#FAFAF8;text-shadow:0 1px 8px rgba(0,0,0,.6);background:none}
 @media(max-width:860px){.sv{grid-template-columns:1fr;gap:30px}.sv-stage{position:relative;top:0;order:-1;aspect-ratio:16/10}}
-.sv-go{display:inline-block;margin-top:10px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--brown);text-decoration:none;border-bottom:1px solid var(--camel);padding-bottom:2px}.sv-go:hover{color:var(--brown-mid)}.pp-case[hidden]{display:none}.pp-case{display:inline-block;margin-top:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--brown);text-decoration:none;border-bottom:1px solid var(--camel);padding-bottom:3px}.ft-seo{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;padding-top:28px;border-top:1px solid rgba(186,161,128,.2)}.ft-seo b{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--white);margin-bottom:10px;font-weight:600}.ft-seo div{display:flex;flex-wrap:wrap;gap:6px 18px}.ft-seo a{font-size:12px;color:var(--camel-light);opacity:.7;text-decoration:none}.ft-seo a:hover{opacity:1;color:var(--white)}@media(max-width:700px){.ft-seo{grid-template-columns:1fr}}
-</style><div class="pp" id="projectPage" aria-hidden="true"><div class="pp-prog" id="ppProg"></div><div class="pp-top"><button id="ppBack">&larr; All work</button><img id="ppRailLogo" alt="Karûs"><button id="ppTalk">Start a project</button></div><div class="pp-wrap"><aside class="pp-side"><div><span class="pp-idx" id="ppIdx"></span><h2 class="pp-title" id="ppTitle"></h2><p class="pp-brief" id="ppBrief"></p><div class="pp-tags" id="ppTags"></div><a class="pp-case" id="ppCase" href="work/" hidden>Read the full case study &rarr;</a></div><ul class="pp-scope" id="ppSvc"></ul></aside><main><div class="pp-plates" id="ppPlates"></div><button class="pp-nxt" id="ppNext"><small>Next case file</small><b id="ppNextName"></b><em>&rarr;</em></button></main></div></div><script>const PJ=[{"name": "Stellar Estates", "services": ["Branding", "Social Media", "Web Services"], "sector": "Real Estate", "brief": "Unlocking excellence in real estate.", "scope": ["Branding refinement", "Brand applications", "Social media management", "Landing page design"], "media": [["assets/a45-586fed35c5.jpg", "Logo refinement", null, null, [["assets/a46-2db4169f45.jpg", "Stacked lockup", "#fff"], ["assets/a47-c9ae8db7b4.jpg", "Symbol", "#fff"], ["assets/a48-60fafe297c.jpg", "Horizontal lockup", "#fff"], ["assets/a49-a023e84250.jpg", "Reversed on Chocolate", "#4B392E"]], "We fixed the pixelation in the tower, so the lines now hold clean at any size.", "Branding refinement"], ["assets/sc/stellar-office.webp", "Office reception branding"], ["assets/sc/stellar-notebook.webp", "Notebook, pen and stickers"], ["assets/sc/stellar-calendar.webp", "Desk calendar"], ["assets/sc/stellar-idcard.webp", "Staff ID card"], ["assets/a51-540e739d8c.jpg", "Social post: Seazen North Coast, Al Qamzi Developments"], ["assets/a52-b362d0054e.jpg", "Social post: rental options campaign"], ["assets/a18-9bf2d5e2b1.jpg", "Landing page design on desktop"]], "map": [0, 1, 1, 1, 1, 2, 2, 3]}, {"name": "Takhzin", "services": ["Branding"], "sector": "Shipping & Warehousing", "brief": "Smart storage, swift deliveries.", "scope": ["Brand identity", "Stationery suite", "Packaging", "Fleet and outdoor branding"], "media": [["assets/sc/takhzin-facade.webp", "Warehouse facade branding"], ["assets/sc/takhzin-stationery.webp", "Stationery suite"], ["assets/sc/takhzin-flyer.webp", "Long flyer"], ["assets/sc/takhzin-mailer.webp", "Branded mailer box"], ["assets/sc/takhzin-truck.webp", "Truck wrap"], ["assets/sc/takhzin-billboard.webp", "Billboard campaign"], ["assets/sc/takhzin-container.webp", "Container sign and campaign line"]], "map": [0, 1, 1, 2, 3, 3, 3]}, {"name": "Reachuals × Sunglass Hut", "services": ["Giveaways & Production"], "sector": "Retail", "brief": "A charm bar, designed and built for the store floor.", "scope": ["Charm bar unit design", "Production and in-store installation", "Branded giveaways and pouches", "Live activation"], "media": [["assets/new/sh-render.jpg", "The charm bar: from our design to the store", "assets/new/sh-unit.jpg"], ["assets/new/sh-bar.jpg", "Charms, chains and trays on the unit"], ["assets/a59-d75801ab87.jpg", "The charm bar in store"], ["assets/a60-f4588d06ef.jpg", "Charms, chains and branded pouches"], ["assets/a61-870dfe8d28.jpg", "Live activation at the counter"]], "map": [0, 0, 1, 2, 3]}, {"name": "Candle Couture", "services": ["Social Media"], "sector": "Lifestyle & Gifting", "brief": "Lighting up your occasions.", "scope": ["Social media content creation", "Shoot direction", "Media buying"], "media": [["assets/a62-ad542f32b7.jpg", "Campaign visual: the quote collection"], ["assets/a63-bf76ae6077.jpg", "Campaign visual: Go Shawty"]], "map": null}, {"name": "Mint by EGBank", "services": ["Branding"], "sector": "Finance and Startups", "brief": "The Power of Branding, Cycle 14 · 17 startups.", "scope": ["Workshop concept and delivery", "Branding academy curriculum", "Announcement visuals"], "media": [["assets/a64-4bb64ab9d8.jpg", "Partnership announcement visual"], ["assets/a65-f30653b674.jpg", "Workshop day: Cycle 14"], ["assets/a66-260f6136b7.jpg", "Workshop day: Cycle 14"], ["assets/a67-923a8262b6.jpg", "Workshop day: Cycle 14"]], "map": null}, {"name": "Illa & Giz", "services": ["Giveaways & Production"], "sector": "Employment and Development", "brief": "A 30-meter backdrop, fully installed.", "scope": ["30-meter backdrop design", "Production and installation", "Corporate giveaways proposal"], "media": [["assets/a68-c03bd25ad1.jpg", "The 30-meter backdrop design"], ["assets/a69-0c88978f4d.jpg", "Corporate giveaways: leather box proposal"]], "map": null}, {"name": "Backward", "services": ["Social Media", "Branding"], "sector": "Fashion and Lifestyle", "brief": "Be backward. Stay ahead.", "scope": ["Content creation", "Brand applications", "Merchandise and print"], "media": [["assets/a70-f01d808410.jpg", "Hoodie with the neon brand patch"], ["assets/a71-0abf718213.jpg", "Brand wordmark and sticker"], ["assets/a72-d5074d7795.jpg", "Welcome note and Be Backward card"]], "map": null}, {"name": "Packman", "services": ["Web Services"], "sector": "E-commerce", "brief": "An outsourced UI/UX and front-end team.", "scope": ["UI/UX design", "Front-end development", "Dedicated outsourced team"], "media": [["assets/a73-0209f824bd.jpg", "Team structure: manager, supervisor, senior and junior developers and designers"]], "map": null}, {"name": "Kiko Milano", "services": ["Events & Activations", "Giveaways & Production", "Photography & Videography"], "sector": "Beauty and Retail", "brief": "Two branch openings for KIKO Milano. At Point 90 Mall we produced the whole event, and brought Saints on board for a co-branded matcha cart.", "scope": ["Saints × KIKO collaboration and matcha cart", "Branded backdrop wall, props and photo booth", "DJ counter and Beat the Buzzer game stand", "Sign the Camera activation", "Giveaways: stickers, totes and candy bar", "Mall of Arabia branch: photo booth", "Event reels"], "media": [["assets/new/kiko-cart-mockup.jpg", "The Saints × KIKO matcha cart: from our render to the store floor", "assets/new/kiko-cart-real.jpg", null, null, "We negotiated the collaboration with Saints, then designed and built a co-branded cart for the opening.", "Point 90 Mall: new branch opening"], ["assets/new/kiko-cart-team.jpg", "Matcha served from the cart", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-matcha.jpg", "Saints × KIKO matcha in hand", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/a76-3794205ad7.jpg", "Branded wall: artwork to install", "assets/a77-a3c6c4059f.jpg", null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-props.jpg", "Backdrop wall and A3 photo props", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-photobooth.jpg", "KIKO photo booth", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-counter.jpg", "KIKO DJ counter with the cart", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-buzzer-play.jpg", "Beat the Buzzer game stand", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-sign-camera.jpg", "Sign the Camera: guests sign a glass panel in front of the lens", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-stickers.jpg", "Custom sticker set", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-tote.jpg", "Tote customisation station", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-candy.jpg", "Candy bar", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-moa-booth.jpg", "Branded photo booth, built and supplied", null, null, null, null, "Mall of Arabia: branch opening"], ["assets/a26-99db88139a.jpg", "Event reel one", null, "reel"], ["assets/a27-86a566c223.jpg", "Event reel two", null, "reel"]], "reels": true, "kiko": true, "map": [0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 4, 4, 5, 6, 6]}]
+.sv-go{display:inline-block;margin-top:10px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--brown);text-decoration:none;border-bottom:1px solid var(--camel);padding-bottom:2px}
+@media(hover:hover) and (pointer:fine){.sv-go:hover{color:var(--brown-mid)}}.pp-case[hidden]{display:none}.pp-case{display:inline-block;margin-top:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--brown);text-decoration:none;border-bottom:1px solid var(--camel);padding-bottom:3px}.ft-seo{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;padding-top:28px;border-top:1px solid rgba(186,161,128,.2)}.ft-seo b{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--white);margin-bottom:10px;font-weight:600}.ft-seo div{display:flex;flex-wrap:wrap;gap:6px 18px}.ft-seo a{font-size:12px;color:var(--camel-light);opacity:.7;text-decoration:none}
+@media(hover:hover) and (pointer:fine){.ft-seo a:hover{opacity:1;color:var(--white)}}@media(max-width:700px){.ft-seo{grid-template-columns:1fr}}
+</style><template id="mintCase"><div class="mk"><section data-k="0"><video class="mk-film" src="assets/sc/mint-workshop.mp4" poster="assets/sc/mint-workshop-poster.jpg" muted loop playsinline preload="none" width="1920" height="1080" aria-label="Film from the workshop day"></video></section><section data-k="1"><div class="mk-head"><h2>What the startups learned</h2><p class="mk-lead">It opened with a Brand Association Blitz: one brand on screen, and the first word or feeling that comes to mind. Then, six chapters.</p></div><ol class="mk-learn"><li><h3>What branding really is</h3></li><li><h3>The four stages of a brand</h3></li><li><h3>Branding vs. marketing</h3></li><li><h3>Why it matters for startups</h3></li><li><h3>Design 101: the logo</h3></li><li><h3>Colour and typography</h3></li></ol></section><section data-k="1"><div class="mk-head"><h2>In the room</h2></div><div class="mk-g"><figure class="big"><button type="button" data-full="assets/mint/welcome-2000.jpg" aria-label="Open photo: Nadine opens The Power of Branding"><img src="assets/mint/welcome-1000.jpg" srcset="assets/mint/welcome-1000.jpg 1000w, assets/mint/welcome-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 60vw" width="1000" height="667" alt="Nadine opens The Power of Branding" loading="lazy" decoding="async"></button></figure><figure><button type="button" data-full="assets/mint/helping-2000.jpg" aria-label="Open photo: Helping founders join the brand association exercise"><img src="assets/mint/helping-1000.jpg" srcset="assets/mint/helping-1000.jpg 1000w, assets/mint/helping-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 40vw" width="1000" height="667" alt="Helping founders join the brand association exercise" loading="lazy" decoding="async"></button></figure><figure><button type="button" data-full="assets/mint/participant-2000.jpg" aria-label="Open photo: A participant enjoying the session"><img src="assets/mint/participant-1000.jpg" srcset="assets/mint/participant-1000.jpg 1000w, assets/mint/participant-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 40vw" width="1000" height="667" alt="A participant enjoying the session" loading="lazy" decoding="async"></button></figure><figure><button type="button" data-full="assets/mint/apple-rolex-2000.jpg" aria-label="Open photo: What is branding? Apple vs. Rolex"><img src="assets/mint/apple-rolex-1000.jpg" srcset="assets/mint/apple-rolex-1000.jpg 1000w, assets/mint/apple-rolex-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 40vw" width="1000" height="667" alt="What is branding? Apple vs. Rolex" loading="lazy" decoding="async"></button></figure><figure><button type="button" data-full="assets/mint/branding-marketing-2000.jpg" aria-label="Open photo: The Branding vs. Marketing chapter"><img src="assets/mint/branding-marketing-1000.jpg" srcset="assets/mint/branding-marketing-1000.jpg 1000w, assets/mint/branding-marketing-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 40vw" width="1000" height="667" alt="The Branding vs. Marketing chapter" loading="lazy" decoding="async"></button></figure><figure><button type="button" data-full="assets/mint/audience-2000.jpg" aria-label="Open photo: Founders following the session"><img src="assets/mint/audience-1000.jpg" srcset="assets/mint/audience-1000.jpg 1000w, assets/mint/audience-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 40vw" width="1000" height="667" alt="Founders following the session" loading="lazy" decoding="async"></button></figure><figure><button type="button" data-full="assets/mint/discussing-2000.jpg" aria-label="Open photo: Two participants comparing notes"><img src="assets/mint/discussing-1000.jpg" srcset="assets/mint/discussing-1000.jpg 1000w, assets/mint/discussing-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 40vw" width="1000" height="667" alt="Two participants comparing notes" loading="lazy" decoding="async"></button></figure><figure class="big"><button type="button" data-full="assets/mint/room-2000.jpg" aria-label="Open photo: The room during the session"><img src="assets/mint/room-1000.jpg" srcset="assets/mint/room-1000.jpg 1000w, assets/mint/room-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 60vw" width="1000" height="667" alt="The room during the session" loading="lazy" decoding="async"></button></figure><figure class="wide"><button type="button" data-full="assets/mint/logo-rules-2000.jpg" aria-label="Open photo: Design 101: simple, readable, memorable"><img src="assets/mint/logo-rules-1000.jpg" srcset="assets/mint/logo-rules-1000.jpg 1000w, assets/mint/logo-rules-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 40vw" width="1000" height="667" alt="Design 101: simple, readable, memorable" loading="lazy" decoding="async"></button></figure></div></section><section data-k="2"><div class="mk-head"><h2>The final stage: Founders interaction</h2><p class="mk-lead">Then the floor was theirs. Founders put their own logos on the big screen, presented their brands and got branding feedback from Karus, live.</p></div><div class="mk-g mk-f"><figure class="full cap"><button type="button" data-full="assets/mint/f-proplix-2000.jpg" aria-label="Open photo: The Proplix founder presents his brand"><img src="assets/mint/f-proplix-1000.jpg" srcset="assets/mint/f-proplix-1000.jpg 1000w, assets/mint/f-proplix-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 70vw" width="1000" height="476" alt="The Proplix founder presents his brand" loading="lazy" decoding="async"></button><figcaption><b>Proplix</b>The founder presents his brand to the room.</figcaption></figure><figure class="half cap"><button type="button" data-full="assets/mint/f-mira-2000.jpg" aria-label="Open photo: The MIRA founder presents with the logo on screen"><img src="assets/mint/f-mira-1000.jpg" srcset="assets/mint/f-mira-1000.jpg 1000w, assets/mint/f-mira-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 40vw" width="1000" height="667" alt="The MIRA founder presents with the logo on screen" loading="lazy" decoding="async"></button><figcaption><b>MIRA</b>The logo goes up on screen and the founder tells its story.</figcaption></figure><figure class="half cap"><button type="button" data-full="assets/mint/f-machinat-2000.jpg" aria-label="Open photo: The Machinat founder presents the English and Arabic logos"><img src="assets/mint/f-machinat-1000.jpg" srcset="assets/mint/f-machinat-1000.jpg 1000w, assets/mint/f-machinat-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 40vw" width="1000" height="667" alt="The Machinat founder presents the English and Arabic logos" loading="lazy" decoding="async"></button><figcaption><b>Machinat</b>One identity, reviewed in English and Arabic.</figcaption></figure><figure class="half cap"><button type="button" data-full="assets/mint/f-proplix-review-2000.jpg" aria-label="Open photo: The Karus team and the founder review the Proplix logo on screen"><img src="assets/mint/f-proplix-review-1000.jpg" srcset="assets/mint/f-proplix-review-1000.jpg 1000w, assets/mint/f-proplix-review-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 40vw" width="1000" height="667" alt="The Karus team and the founder review the Proplix logo on screen" loading="lazy" decoding="async"></button><figcaption><b>Live feedback</b>Karus and the founder go through the Proplix mark, detail by detail.</figcaption></figure><figure class="half cap"><button type="button" data-full="assets/mint/f-redraw-2000.jpg" aria-label="Open photo: Sketching an Arabic wordmark on the whiteboard"><img src="assets/mint/f-redraw-1000.jpg" srcset="assets/mint/f-redraw-1000.jpg 1000w, assets/mint/f-redraw-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 40vw" width="1000" height="667" alt="Sketching an Arabic wordmark on the whiteboard" loading="lazy" decoding="async"></button><figcaption><b>Worked out on the spot</b>Arabic lettering sketched on the whiteboard.</figcaption></figure></div></section><section data-k="3"><div class="mk-head"><h2>Before and after the day</h2></div><div class="mk-g mk-end"><figure class="ann"><button type="button" data-full="assets/a64-4bb64ab9d8.jpg" aria-label="Open photo: Partnership announcement visual by Karus"><img src="assets/a64-4bb64ab9d8.jpg" width="1000" height="1250" alt="Partnership announcement visual by Karus" loading="lazy" decoding="async"></button></figure><figure><button type="button" data-full="assets/mint/group-2000.jpg" aria-label="Open photo: Karus and the founders at the end of the day"><img src="assets/mint/group-1000.jpg" srcset="assets/mint/group-1000.jpg 1000w, assets/mint/group-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 40vw" width="1000" height="667" alt="Karus and the founders at the end of the day" loading="lazy" decoding="async"></button></figure><figure><button type="button" data-full="assets/mint/giveaways-2000.jpg" aria-label="Open photo: Handing out the giveaways"><img src="assets/mint/giveaways-1000.jpg" srcset="assets/mint/giveaways-1000.jpg 1000w, assets/mint/giveaways-2000.jpg 2000w" sizes="(max-width:640px) 100vw, 40vw" width="1000" height="667" alt="Handing out the giveaways" loading="lazy" decoding="async"></button></figure></div></section></div></template>
+<div class="pp" id="projectPage" aria-hidden="true"><div class="pp-prog" id="ppProg"></div><div class="pp-top"><button id="ppBack">&larr; All work</button><img id="ppRailLogo" alt="Karûs"><button id="ppTalk">Start a project</button></div><div class="pp-wrap"><aside class="pp-side"><div><span class="pp-idx" id="ppIdx"></span><h2 class="pp-title" id="ppTitle"></h2><p class="pp-brief" id="ppBrief"></p><div class="pp-tags" id="ppTags"></div><a class="pp-case" id="ppCase" href="work/" hidden>Read the full case study &rarr;</a></div><ul class="pp-scope" id="ppSvc"></ul></aside><main><div class="pp-plates" id="ppPlates"></div><button class="pp-nxt" id="ppNext"><small>Next case file</small><b id="ppNextName"></b><em>&rarr;</em></button></main></div></div><script>const PJ=[{"name": "Stellar Estates", "services": ["Branding", "Social Media", "Web Services"], "sector": "Real Estate", "brief": "Unlocking excellence in real estate.", "scope": ["Branding refinement", "Brand applications", "Social media management", "Landing page design"], "media": [["assets/a45-586fed35c5.jpg", "Logo refinement", null, null, [["assets/a46-2db4169f45.jpg", "Stacked lockup", "#fff"], ["assets/a47-c9ae8db7b4.jpg", "Symbol", "#fff"], ["assets/a48-60fafe297c.jpg", "Horizontal lockup", "#fff"], ["assets/a49-a023e84250.jpg", "Reversed on Chocolate", "#4B392E"]], "We fixed the pixelation in the tower, so the lines now hold clean at any size.", "Branding refinement"], ["assets/sc/stellar-office.webp", "Office reception branding"], ["assets/sc/stellar-notebook.webp", "Notebook, pen and stickers"], ["assets/sc/stellar-calendar.webp", "Desk calendar"], ["assets/sc/stellar-idcard.webp", "Staff ID card"], ["assets/a51-540e739d8c.jpg", "Social post: Seazen North Coast, Al Qamzi Developments"], ["assets/a52-b362d0054e.jpg", "Social post: rental options campaign"], ["assets/a18-9bf2d5e2b1.jpg", "Landing page design on desktop"]], "map": [0, 1, 1, 1, 1, 2, 2, 3]}, {"name": "Takhzin", "services": ["Branding"], "sector": "Shipping & Warehousing", "brief": "Smart storage, swift deliveries.", "scope": ["Brand identity", "Stationery suite", "Packaging", "Fleet and outdoor branding"], "media": [["assets/sc/takhzin-facade.webp", "Warehouse facade branding"], ["assets/sc/takhzin-stationery.webp", "Stationery suite"], ["assets/sc/takhzin-flyer.webp", "Long flyer"], ["assets/sc/takhzin-mailer.webp", "Branded mailer box"], ["assets/sc/takhzin-truck.webp", "Truck wrap"], ["assets/sc/takhzin-billboard.webp", "Billboard campaign"], ["assets/sc/takhzin-container.webp", "Container sign and campaign line"]], "map": [0, 1, 1, 2, 3, 3, 3]}, {"name": "Reachuals × Sunglass Hut", "services": ["Giveaways & Production"], "sector": "Retail", "brief": "A charm bar, designed and built for the store floor.", "scope": ["Charm bar unit design", "Production and in-store installation", "Branded giveaways and pouches", "Live activation"], "media": [["assets/new/sh-render.jpg", "The charm bar: from our design to the store", "assets/new/sh-unit.jpg"], ["assets/new/sh-bar.jpg", "Charms, chains and trays on the unit"], ["assets/a59-d75801ab87.jpg", "The charm bar in store"], ["assets/a60-f4588d06ef.jpg", "Charms, chains and branded pouches"], ["assets/a61-870dfe8d28.jpg", "Live activation at the counter"]], "map": [0, 0, 1, 2, 3]}, {"name": "Candle Couture", "services": ["Social Media"], "sector": "Lifestyle & Gifting", "brief": "Lighting up your occasions.", "scope": ["Social media content creation", "Shoot direction", "Media buying"], "media": [["assets/a62-ad542f32b7.jpg", "Campaign visual: the quote collection"], ["assets/a63-bf76ae6077.jpg", "Campaign visual: Go Shawty"]], "map": null}, {"name": "Mint by EGBank", "services": ["Branding Academy"], "sector": "Finance and Startups", "brief": "The Power of Branding: a hands-on workshop for 17 startups from Mint by EGBank’s Cycle 14.", "scope": ["Workshop concept and delivery", "Branding academy curriculum", "Founders interaction: live brand feedback", "Announcement visuals"], "media": [], "tpl": "mintCase", "map": null}, {"name": "Illa & Giz", "services": ["Giveaways & Production"], "sector": "Employment and Development", "brief": "A 30-meter backdrop, fully installed.", "scope": ["30-meter backdrop design", "Production and installation", "Corporate giveaways proposal"], "media": [["assets/a68-c03bd25ad1.jpg", "The 30-meter backdrop design"], ["assets/a69-0c88978f4d.jpg", "Corporate giveaways: leather box proposal"]], "map": null}, {"name": "Backward", "services": ["Social Media", "Branding"], "sector": "Fashion and Lifestyle", "brief": "Be backward. Stay ahead.", "scope": ["Content creation", "Brand applications", "Merchandise and print"], "media": [["assets/a70-f01d808410.jpg", "Hoodie with the neon brand patch"], ["assets/a71-0abf718213.jpg", "Brand wordmark and sticker"], ["assets/a72-d5074d7795.jpg", "Welcome note and Be Backward card"]], "map": null}, {"name": "Packman", "services": ["Web Services"], "sector": "E-commerce", "brief": "An outsourced UI/UX and front-end team.", "scope": ["UI/UX design", "Front-end development", "Dedicated outsourced team"], "media": [["assets/a73-0209f824bd.jpg", "Team structure: manager, supervisor, senior and junior developers and designers"]], "map": null}, {"name": "Kiko Milano", "services": ["Events & Activations", "Giveaways & Production", "Photography & Videography"], "sector": "Beauty and Retail", "brief": "The Opening Edit - Point 90 Mall Branch. We produced the whole opening event, and brought Saints on board for a co-branded matcha cart.", "scope": ["Saints × KIKO collaboration and matcha cart", "Branded backdrop wall, props and photo booth", "DJ counter and Beat the Buzzer game stand", "Sign the Camera activation", "Giveaways: stickers, totes and candy bar", "Mall of Arabia branch: photo booth", "Event reels"], "media": [["assets/new/kiko-cart-mockup.jpg", "The Saints × KIKO matcha cart: from our render to the store floor", "assets/new/kiko-cart-real.jpg", null, null, "We negotiated the collaboration with Saints, then designed and built a co-branded cart for the opening.", "Point 90 Mall: new branch opening"], ["assets/new/kiko-cart-team.jpg", "Matcha served from the cart", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-matcha.jpg", "Saints × KIKO matcha in hand", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/a76-3794205ad7.jpg", "Branded wall: artwork to install", "assets/a77-a3c6c4059f.jpg", null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-props.jpg", "Backdrop wall and A3 photo props", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-photobooth.jpg", "KIKO photo booth", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-counter.jpg", "KIKO DJ counter with the cart", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-buzzer-play.jpg", "Beat the Buzzer game stand", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-sign-camera.jpg", "Sign the Camera: guests sign a glass panel in front of the lens", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-stickers.jpg", "Custom sticker set", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-tote.jpg", "Tote customisation station", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-candy.jpg", "Candy bar", null, null, null, null, "Point 90 Mall: new branch opening"], ["assets/new/kiko-moa-booth.jpg", "Branded photo booth, built and supplied", null, null, null, null, "Mall of Arabia: branch opening"], ["assets/a26-99db88139a.jpg", "Event reel one", null, "reel"], ["assets/a27-86a566c223.jpg", "Event reel two", null, "reel"]], "reels": true, "kiko": true, "map": [0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 4, 4, 5, 6, 6]}]
 ;(function(){
 const pg=document.getElementById('projectPage');
 const cards=[...document.querySelectorAll('.project-card')];
@@ -1425,6 +1376,12 @@ function render(i){
   $('ppTags').innerHTML=p.services.map(s=>'<span>'+s+'</span>').join('');
   $('ppSvc').innerHTML=(p.scope.length?p.scope:['In preparation']).map((s,k)=>'<li><i>'+pad(k+1)+'</i>'+s+'</li>').join('')+'<li class="sec"><i>—</i>'+p.sector+'</li>';
   const pl=$('ppPlates');pl.innerHTML='';
+  if(p.tpl){ /* project with its own story layout */
+    pl.appendChild(document.getElementById(p.tpl).content.cloneNode(true));if(window.mintFilm)window.mintFilm(pl);
+    $('ppNextName').textContent=PJ[(i+1)%PJ.length].name;if(io)io.disconnect();if(window._hio)window._hio.disconnect();
+    const ls=[...$('ppSvc').querySelectorAll('li:not(.sec)')],on=k=>ls.forEach((l,j)=>l.classList.toggle('on',j===k));on(0);
+    window._hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)on(+e.target.dataset.k)}),{root:pg,rootMargin:'-42% 0px -42% 0px'});
+    pl.querySelectorAll('[data-k]').forEach(x=>window._hio.observe(x));pg.scrollTop=0;$('ppProg').style.width='0';return}
   let items=p.media.map(m=>({src:m[0],cap:m[1],real:m[2],reel:m[3],sl:m[4],note:m[5],grp:m[6]}));let solo=false;
   if(!items.length){const im=c.querySelector('img.logo');items=[{src:im?im.src:'',cap:'Identity'}];solo=true}
   items.forEach((m,k)=>{if(m.grp&&!(k&&items[k-1].grp===m.grp)){const h=document.createElement('div');h.className='pp-grp';h.innerHTML='<small>'+pad(k+1)+' &ndash; '+pad(items.filter(x=>x.grp===m.grp).length+k)+'</small><b>'+m.grp+'</b>';pl.appendChild(h)}
@@ -1482,14 +1439,15 @@ function leaf(cx,cy,ang,len,wid,k,fill){
   if(fill){x.fillStyle=fill;x.fill()}x.stroke();
   x.beginPath();x.moveTo(0,-len/2);x.lineTo(0,len/2);x.lineWidth=.6;x.stroke();x.restore()}
 function draw(){
-  if(document.documentElement.classList.contains('opening')&&!document.documentElement.classList.contains('entering')){t0=performance.now()-460;requestAnimationFrame(draw);return}
+  if(document.documentElement.classList.contains('opening')&&!document.documentElement.classList.contains('entering')){t0=performance.now();requestAnimationFrame(draw);return}
+  if(scrollY>innerHeight*1.5){requestAnimationFrame(draw);return}
   const t=(performance.now()-t0)/1000;sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
   x.clearRect(0,0,W,H);
   const S=Math.min(W*.74,H)*1.02, cx=W*(W<860?.86:.792)+(sx-.5)*32, cy=H*(W<860?.34:.485)+(sy-.5)*26;
   rings.forEach((R,ri)=>{
     const rot=t*.032*R.dir+(sx-.5)*.25*R.dir;
     for(let i=0;i<R.n;i++){
-      const delay=ri*.25+i/R.n*.62, k=Math.max(0,Math.min(1,(t-delay)/1.1)), e=1-Math.pow(1-k,3);
+      const delay=ri*.18+i/R.n*.3, k=Math.max(0,Math.min(1,(t-delay)/.9)), e=1-Math.pow(1-k,3);
       if(e<=0)continue;
       const a=rot+i/R.n*Math.PI*2, r=R.r*S*.5;
       const px=cx+Math.cos(a)*r, py=cy+Math.sin(a)*r;
@@ -1523,13 +1481,13 @@ wrap.appendChild(list);wrap.appendChild(stage);grid.parentNode.insertBefore(wrap
 })();
 
 ;(function(){
-const V={"kiko": "assets/a81-06a6bc70a0.mp4", "sunglass": "assets/a82-554561f982.mp4", "mint": "assets/a83-28ddf4f48d.mp4"},L={"kiko": "assets/hl-logo-kiko.png", "sunglass": "assets/hl-logo-sunglass.png", "mint": "assets/hl-logo-mint.png"};
-const pick=[['Kiko Milano','Two branch openings, with Saints','KIKO','kiko'],['Reachuals × Sunglass Hut','Retail activation','Sunglass Hut','sunglass'],['Mint by EGBank','Branding & workshop film','Mint by EGBank','mint']];
+const V={"kiko": "assets/a81-06a6bc70a0.mp4", "sunglass": "assets/a82-554561f982.mp4", "mint": "assets/sc/mint-workshop-tall.mp4"},L={"kiko": "assets/hl-logo-kiko.png", "sunglass": "assets/hl-logo-sunglass.png", "mint": "assets/hl-logo-mint.png"};
+const pick=[['Kiko Milano','The Opening Edit - Point 90 Mall Branch','KIKO','kiko'],['Reachuals × Sunglass Hut','Retail activation','Sunglass Hut','sunglass'],['Mint by EGBank','Branding Academy','Mint by EGBank','mint']];
 const g=document.getElementById('hlGrid');
 pick.forEach((p,k)=>{const i=PJ.findIndex(x=>x.name===p[0]);if(i<0)return;
   const d=document.createElement('div');d.className='hl-card';
   d.innerHTML='<video muted loop playsinline preload="none"></video><span class="n">0'+(k+1)+'</span><div class="lg"><img alt=""></div><div class="t"><small>'+p[1]+'</small><b></b><span>View project</span></div>';
-  const v=d.querySelector('video');v.src=V[p[3]];v.muted=true;
+  if(p[3]==='mint'){d.classList.add('cam');d.insertAdjacentHTML('beforeend','<i class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><em>REC</em></i>')}const v=d.querySelector('video');v.src=V[p[3]];v.muted=true;
   d.querySelector('.lg img').src=L[p[3]];d.querySelector('.lg img').alt=p[2]+' logo';
   d.querySelector('b').textContent=p[2];
   d.addEventListener('mouseenter',()=>v.play().catch(()=>{}));
@@ -1579,7 +1537,7 @@ if (!still) {
   addEventListener('resize', scPar); scPar();
   const seq = [...document.querySelectorAll('#depth .sc-im.seq')];
   let sqQ = false;
-  const sqRun = () => { sqQ = false; const vh = innerHeight; seq.forEach(f => { const r = f.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const ims = [...f.children]; const tl = f.closest('.sc-tall'), sk = tl && tl.querySelector('.sc-stick'); let p; if (tl && wide()) { const R = tl.getBoundingClientRect(); p = Math.max(0, Math.min(.999, (100 - R.top) / Math.max(1, R.height - sk.offsetHeight))); } else p = Math.max(0, Math.min(.999, (vh - r.top) / (vh + r.height))); const k = Math.floor(p * ims.length); ims.forEach((im, j) => im.classList.toggle('on', j === k)); const s = +(ims[k].dataset.s || 0); f.closest('.sc-t').querySelectorAll('.sc-steps>span').forEach((e, j) => e.classList.toggle('on', j === s)); }); };
+  const sqRun = () => { sqQ = false; const vh = innerHeight; seq.forEach(f => { const r = f.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) { const v = f.querySelector('video'); if (v && !v.paused) v.pause(); return; } const ims = [...f.children]; const tl = f.closest('.sc-tall'), sk = tl && tl.querySelector('.sc-stick'); let p; if (tl && wide()) { const R = tl.getBoundingClientRect(); p = Math.max(0, Math.min(.999, (100 - R.top) / Math.max(1, R.height - sk.offsetHeight))); } else p = Math.max(0, Math.min(.999, (vh - r.top) / (vh + r.height))); const W = ims.map(e => +(e.dataset.w || 1)), q = p * W.reduce((a, b) => a + b, 0); let k = 0, c = 0; while (k < ims.length - 1 && q >= c + W[k]) c += W[k++]; ims.forEach((im, j) => { const on = j === k; im.classList.toggle('on', on); if (im.tagName === 'VIDEO' && !still) { if (on && im.paused) im.play().catch(() => {}); else if (!on && !im.paused) im.pause(); } }); const d = ims[k].dataset, s = +(d.s2 && (q - c) / W[k] > .6 ? d.s2 : d.s || 0); f.closest('.sc-t').querySelectorAll('.sc-steps>span').forEach((e, j) => e.classList.toggle('on', j === s)); }); };
   addEventListener('scroll', () => { if (!sqQ) { sqQ = true; requestAnimationFrame(sqRun); } }, {passive: true});
   sqRun();
 }
@@ -1601,5 +1559,60 @@ function frame() {
 if (!still) requestAnimationFrame(frame);
 }
 </script>
+<style>
+/* ===== motion + phone pass ===== */
+#ld .brg-w i{transition-duration:.55s,.3s;transition-delay:calc(var(--d)*.5)}
+#ld .brg-logo{transition-duration:.3s,.4s}
+#home{min-height:100svh}
+#home .hero-actions{animation:heroUp .6s .4s cubic-bezier(.23,1,.32,1) both}
+#home .hero-eyebrow,#home .hero-cap{animation:heroFade .5s .4s ease both}
+html.opening:not(.entering) #home :is(.hero-actions,.hero-eyebrow,.hero-cap){animation-play-state:paused}
+@keyframes heroUp{from{opacity:0;transform:translateY(8px)}}
+@keyframes heroFade{from{opacity:0}}
+#depth .sc-im.seq>img{transition:opacity .4s ease}
+#depth .sc-im.seq>video{grid-area:1/1;opacity:0;min-height:0;transition:opacity .4s ease;transform:none!important}
+#depth .sc-im.seq>video.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.hl-card .lg{transition:opacity .2s ease,transform .25s cubic-bezier(.23,1,.32,1)}
+/* viewfinder frame on the MINT card */
+.vf{position:absolute;inset:12px;z-index:2;pointer-events:none;font-style:normal}
+.vf>i{position:absolute;width:20px;height:20px;border:0 solid rgba(244,246,250,.7)}
+.vf>i:nth-child(1){top:0;left:0;border-width:1px 0 0 1px}.vf>i:nth-child(2){top:0;right:0;border-width:1px 1px 0 0}
+.vf>i:nth-child(3){bottom:0;left:0;border-width:0 0 1px 1px}.vf>i:nth-child(4){bottom:0;right:0;border-width:0 1px 1px 0}
+.vf em{position:absolute;top:9px;right:13px;display:flex;align-items:center;gap:6px;font:500 10px Inter,sans-serif;letter-spacing:.04em;color:rgba(244,246,250,.85);text-shadow:0 1px 4px rgba(10,20,45,.5)}
+.vf em::before{content:'';width:6px;height:6px;border-radius:50%;background:#E24A42}
+.project-overlay,.project-card .logo,.project-card .wm,.duo{transition:opacity .15s ease}
+.sv-row{transition:padding .25s cubic-bezier(.23,1,.32,1)}
+.sv-row h3{transition:color .15s ease,transform .25s cubic-bezier(.23,1,.32,1)}
+.sv-row p{transition:max-height .25s cubic-bezier(.23,1,.32,1),opacity .2s ease,margin .25s cubic-bezier(.23,1,.32,1)}
+.sv-stage>*{transition:opacity .3s ease;transform:none}
+.pp{transition-duration:.25s;overscroll-behavior:contain}
+.pp-plate .fr{transition:clip-path .5s cubic-bezier(.23,1,.32,1)}
+.pp-plate img{transform:none;transition:none}
+/* press feedback, on every kind of screen */
+.btn-primary,.btn-ghost,.nav-cta,.form-submit,.filter-tab,.stg-go,.sc-btn,.fb-arrow,.pp-top button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:background-color .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease,transform .16s cubic-bezier(.23,1,.32,1)!important}
+:is(.btn-primary,.btn-ghost,.nav-cta,.form-submit,.filter-tab,.stg-go,.sc-btn,.fb-arrow,.pp-top button):active{transform:scale(.97)}
+.nav-burger,.sv-row,a{touch-action:manipulation}
+.project-card,.hl-card,.sc-t{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.project-card:not(.idle):active,.hl-card:active,.sc-t:active{opacity:.85}
+.form-group input,.form-group textarea,.form-group select{font-size:16px}
+/* no mouse, or a phone: partner details are always visible */
+@media(hover:none),(max-width:860px){
+ .projects-masonry{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+ .project-card{flex-direction:column;justify-content:flex-start;aspect-ratio:auto}
+ .project-card>.logo,.project-card>.wm,.project-card>.duo{height:72px;margin:28px 0 20px;flex:none}
+ .project-card>.logo{max-height:none}
+ .project-card>.wm{display:grid;place-items:center;font-size:26px}
+ .project-card .duo .logo{max-height:60px}
+ .project-card .project-overlay,.project-card:hover .project-overlay{position:static;opacity:1;width:100%;flex:1;justify-content:flex-start!important;padding:14px 14px 18px;background:var(--dark)!important;border-top:1px solid var(--border-light)}
+ .project-card .project-category{display:none}
+ .project-card .project-name{font-size:21px!important;color:var(--brown)!important}
+ .project-card .project-desc{color:var(--text-secondary);opacity:1!important;margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){#home :is(.hero-actions,.hero-eyebrow,.hero-cap){animation:none}.pp-plate .fr{clip-path:none;transition:none}}
+</style>
+<script src="assets/mint.js"></script>
+<style>/* titles: Belleza Regular, per the brand guidelines */
+h1,h2,.sv-row h3,.stg-i h3,.pp-title{font-family:Belleza,serif!important;font-weight:400!important}</style>
 </body>
 </html>

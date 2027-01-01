@@ -127,3 +127,11 @@ h3{font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.12em;
 
 /* Images carry width and height so the page keeps their space while loading; zero-specificity so every existing size rule still wins. */
 :where(img){height:auto}
+
+/* titles: Belleza Regular, per the brand guidelines */
+h1,h2,.knext a,.kw-meta b{font-family:Belleza,serif;font-weight:400;text-transform:none;color:var(--brown)}
+h1{font-size:clamp(42px,5.4vw,80px);line-height:.98;letter-spacing:-.045em}
+h2{font-size:clamp(32px,3.8vw,56px);line-height:1.02;letter-spacing:-.04em}
+.knext a{font-size:clamp(38px,5.4vw,76px);letter-spacing:-.045em}
+.kw-meta b{font-size:24px;line-height:1.15;letter-spacing:-.025em}
+.kp-cta h2{color:var(--white);font-size:clamp(34px,4.4vw,62px)}
