@@ -365,98 +365,6 @@ body>div.marquee-section{margin-top:0;border-radius:0;box-shadow:none;padding:30
  body.nav-open{overflow:hidden}
 }
 </style>
-<style>
-/* ===== stage: one object, one giant word, scroll swaps them ===== */
-.stg{position:relative;height:340vh;background:var(--stg-bg,#E9E8E9);transition:background-color .9s ease}
-.stg-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.stg-words{position:absolute;inset:0;display:grid;place-items:start center;padding-top:17vh;pointer-events:none}
-.stg-w{grid-area:1/1;font-family:'Belleza',serif;font-size:clamp(84px,19vw,330px);line-height:.8;letter-spacing:-.05em;color:var(--stg-ink,#4B392E);white-space:nowrap;display:flex;transform:translateX(var(--wx,0))}
-.stg-w i{font-style:normal;display:inline-block;transform:translateY(105%);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d),opacity .5s var(--d)}
-.stg-w.on i{transform:none;opacity:1}
-.stg-w.out i{transform:translateY(-105%);opacity:0;transition-delay:0s}
-.stg-objs{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.stg-obj{grid-area:1/1;height:min(46vh,480px);width:auto;max-width:40vw;margin:30vh 0 0 18vw;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(58,34,24,.25));opacity:0;transform:translateY(60px) scale(.9) rotate(-3deg);transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
-.stg-obj.on{opacity:1;transform:translateY(var(--oy,0)) rotate(var(--or,0deg))}
-.stg-obj.out{opacity:0;transform:translateY(-60px) scale(.94) rotate(3deg)}
-.stg-chips{position:absolute;inset:0;pointer-events:none}
-.stg-chip{position:absolute;width:clamp(86px,11vw,170px);aspect-ratio:4/5;border-radius:10px;overflow:hidden;box-shadow:0 24px 50px rgba(58,34,24,.18);opacity:0;transform:translate(-50%,-50%) translate(var(--px,0),var(--py,0)) rotate(var(--r)) scale(.7);transition:opacity .6s ease var(--fd),transform 1.2s cubic-bezier(.2,.8,.2,1) var(--fd)}
-.stg-chip img{width:100%;height:100%;object-fit:cover}
-.stg-chip.on{opacity:1;transform:translate(-50%,-50%) translate(var(--px,0),var(--py,0)) rotate(var(--r)) scale(1)}
-.stg-top{position:absolute;top:96px;left:6vw;right:6vw;display:flex;justify-content:space-between;align-items:center;font:600 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--stg-ink,#4B392E)}
-.stg-top small{font:inherit}
-.stg-count b{font-weight:700}
-.stg-info{position:absolute;left:6vw;bottom:9vh;width:min(340px,28vw);display:grid}
-.stg-i{grid-area:1/1;opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.stg-i.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.25s}
-.stg-i small{font:600 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A7A6E}
-.stg-i h3{font:400 30px/1.1 'Belleza',serif;letter-spacing:-.02em;color:var(--stg-ink,#4B392E);margin:10px 0}
-.stg-i p{font:400 15px/1.6 Inter,sans-serif;color:#5A4A3C;margin:0 0 18px}
-.stg-go{background:var(--brown);color:var(--cement);border:0;border-radius:40px;padding:13px 22px;font:600 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.stg-go span{display:inline-block;transition:transform .3s}
-@media(hover:hover) and (pointer:fine){.stg-go:hover span{transform:translateX(5px)}}
-.stg-bar{position:absolute;right:6vw;top:124px;width:120px;height:2px;background:rgba(75,57,46,.15)}
-.stg-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--brown)}
-@media(max-width:860px){
- .stg{height:300vh}
- .stg-w{font-size:23vw}
- .stg-words{padding-top:19vh}
- .stg-obj{height:30vh;max-width:70vw;margin:6vh 0 0 0}
- .stg-chips{display:none}
- .stg-top{top:80px;left:22px;right:22px}
- .stg-info{left:22px;right:22px;width:auto;bottom:4vh}
- .stg-i h3{font-size:24px}.stg-i p{font-size:14px;margin-bottom:12px}
- .stg-bar{display:none}
-}
-/* stage, composed: word on top, object centred under it, info bottom-left, two photos bottom-right on one baseline */
-@media(min-width:861px){
- .stg-objs{inset:auto;top:calc(19vh + min(19vw,330px)*1.02);bottom:9vh;left:36vw;right:30vw;display:grid;place-items:center}
- .stg-obj{height:100%;max-height:500px;width:auto;max-width:100%;margin:0;min-height:0}
- .stg-chips{inset:auto;right:6vw;bottom:9vh;display:grid;grid-template-columns:repeat(2,min(9.5vw,170px));gap:14px;align-items:end}
- .stg-chip{position:relative;left:auto!important;top:auto!important;grid-row:1;width:100%;border-radius:4px;box-shadow:0 18px 40px rgba(58,34,24,.14);transform:translateY(28px);transition:opacity .6s ease var(--fd),transform 1s cubic-bezier(.2,.8,.2,1) var(--fd)}
- .stg-chip:nth-child(odd){grid-column:1}
- .stg-chip:nth-child(even){grid-column:2;--fd:.12s!important}
- .stg-chip.on{transform:none}
- .stg-objs{left:34vw;right:36vw;place-items:end end}
- .stg-chips{right:auto;left:66vw}
- .stg-obj{transform:translateY(30px) scale(.96)}
- .stg-obj.on{transform:none}
- .stg-obj.out{transform:translateY(-30px) scale(.97)}
-}
-/* ===== case files: a calm horizontal strip that moves with the scroll ===== */
-.hs{position:relative;height:300vh;background:#E9E8E9}
-.hs-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(260px,30%) 1fr;align-items:center}
-.hs-head{padding:0 3vw 0 6vw;z-index:2;background:transparent;height:100%;display:flex;flex-direction:column;justify-content:center}
-.hs-head small{font:600 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--camel)}
-.hs-head h2{font:400 clamp(44px,5.4vw,92px)/.92 'Belleza',serif;letter-spacing:-.04em;color:var(--brown);margin:14px 0 16px}
-.hs-head p{font:400 15px/1.6 Inter,sans-serif;color:#8A7A6E;margin:0 0 26px}
-.hs-head a{align-self:flex-start;font:600 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--cement);background:var(--brown);padding:13px 22px;border-radius:40px;text-decoration:none}
-.hs-view{overflow:hidden;height:100%;display:flex;align-items:center}
-.hs-track{display:flex;gap:28px;padding:0 6vw 0 2vw;will-change:transform}
-.hs-card{flex:none;width:clamp(220px,21vw,320px);padding:0;border:0;background:none;cursor:pointer;text-align:left}
-.hs-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(.92)}
-@media(hover:hover) and (pointer:fine){.hs-card:hover img{filter:none}}
-.hs-card span{display:block;margin-top:12px;font:600 10px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--brown)}
-.hs-card:nth-child(even){margin-top:70px}
-.hs-bar{position:absolute;left:6vw;bottom:8vh;width:120px;height:2px;background:rgba(75,57,46,.15)}
-.hs-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--brown)}
-@media(max-width:860px){
- .hs{height:auto}.hs-pin{position:relative;height:auto;display:block;padding:90px 0 70px}
- .hs-head{padding:0 22px 26px;height:auto}
- .hs-view{overflow-x:auto;scroll-snap-type:x mandatory;height:auto;padding:0 22px}
- .hs-track{transform:none!important;gap:16px}
- .hs-card{width:62vw;scroll-snap-align:start}.hs-card:nth-child(even){margin-top:0}
- .hs-bar{display:none}
-}
-@media(prefers-reduced-motion:reduce){
- .stg{height:auto}.stg-pin{position:relative;height:auto;padding:120px 22px 80px}
- .stg-words,.stg-chips,.stg-bar,.stg-top{display:none}
- .stg-objs,.stg-info{position:static;display:block}
- .stg-obj{display:block;opacity:1;transform:none;margin:0 auto 20px;transition:none}
- .stg-i{opacity:1;transform:none;pointer-events:auto;margin:0 auto 70px;transition:none}
- .hs{height:auto}.hs-pin{position:relative;height:auto;display:block;padding:90px 0}
- .hs-head{height:auto;padding-bottom:26px}.hs-view{overflow-x:auto}.hs-track{transform:none!important}
-}
-</style>
 <style>.project-card.idle{cursor:default}.project-card.idle .project-overlay{pointer-events:none}</style>
 <style>
 .sc{background:var(--dark);padding:110px 0 120px}
@@ -562,7 +470,7 @@ body>div.marquee-section{margin-top:0;border-radius:0;box-shadow:none;padding:30
  #bridge{height:175vh!important;height:175svh!important}
 }
 @media(max-width:620px){
- .stg-w{font-size:16.5vw!important}
+
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://karusdesigns.com/#org", "name": "Karus Designs", "alternateName": "Karûs Designs", "description": "Branding and advertising agency in Cairo, Egypt, serving brands in Egypt, the UAE and Saudi Arabia.", "url": "https://karusdesigns.com/", "logo": "https://karusdesigns.com/assets/a01-840b1b8ff0.png", "image": "https://karusdesigns.com/assets/new/og-image.jpg", "telephone": "+201274473352", "email": "info@karusdesigns.com", "address": {"@type": "PostalAddress", "streetAddress": "Ritzy Mall, Office F10, Unit O406, El Shabab Street", "addressLocality": "Sheikh Zayed", "addressRegion": "Giza", "addressCountry": "EG"}, "areaServed": [{"@type": "Country", "name": "Egypt"}, {"@type": "Country", "name": "United Arab Emirates"}, {"@type": "Country", "name": "Saudi Arabia"}], "sameAs": ["https://www.instagram.com/karusdesigns/", "https://www.facebook.com/profile.php?id=61572918847742"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Karus Designs services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Branding", "url": "https://karusdesigns.com/services/branding/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Giveaways & Production", "url": "https://karusdesigns.com/services/production-giveaways/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Photography & Videography", "url": "https://karusdesigns.com/services/photography-videography/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Content Creation", "url": "https://karusdesigns.com/services/content-creation/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Social Media Management", "url": "https://karusdesigns.com/services/social-media-management/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Web Services", "url": "https://karusdesigns.com/services/web-services/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Media Buying & Lead Generation", "url": "https://karusdesigns.com/services/media-buying/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "The Branding Academy", "url": "https://karusdesigns.com/services/branding-academy/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Outsourced Team", "url": "https://karusdesigns.com/services/outsourced-team/"}}]}}, {"@type": "WebSite", "@id": "https://karusdesigns.com/#site", "url": "https://karusdesigns.com/", "name": "Karus Designs", "publisher": {"@id": "https://karusdesigns.com/#org"}}]}</script>
@@ -667,7 +575,7 @@ function setLetters(w){
 </section>
 
 <section id="meaning" class="brg" aria-label="Karûs. A Roman cognomen stemming from dearness, finesse, and refinement."><div class="brg-pin"><div class="story"><div class="story-line"><img width="630" height="132" class="story-logo" src="assets/a01-840b1b8ff0.png" alt="Karûs"><div class="story-slash" aria-hidden="true"></div><p class="story-copy">A Roman cognomen stemming from dearness, finesse, and refinement.</p></div></div></div></section>
-<section id="stage" class="stg" aria-label="Built in the real world"><div class="stg-pin"><div class="stg-words" aria-hidden="true"><div class="stg-w" data-i="0"><i style="--d:0.000s">C</i><i style="--d:0.035s">o</i><i style="--d:0.070s">l</i><i style="--d:0.105s">l</i><i style="--d:0.140s">a</i><i style="--d:0.175s">b</i><i style="--d:0.210s">o</i><i style="--d:0.245s">r</i><i style="--d:0.280s">a</i><i style="--d:0.315s">t</i><i style="--d:0.350s">e</i></div><div class="stg-w" data-i="1"><i style="--d:0.000s">A</i><i style="--d:0.035s">c</i><i style="--d:0.070s">t</i><i style="--d:0.105s">i</i><i style="--d:0.140s">v</i><i style="--d:0.175s">a</i><i style="--d:0.210s">t</i><i style="--d:0.245s">e</i></div><div class="stg-w" data-i="2"><i style="--d:0.000s">E</i><i style="--d:0.035s">n</i><i style="--d:0.070s">g</i><i style="--d:0.105s">a</i><i style="--d:0.140s">g</i><i style="--d:0.175s">e</i></div></div><div class="stg-objs"><img width="854" height="864" class="stg-obj" data-i="0" src="assets/new/stage-cart.webp" alt="The Saints × KIKO matcha cart"><img width="473" height="1000" class="stg-obj" data-i="1" src="assets/new/stage-sh-unit.webp" alt="The Sunglass Hut charm bar unit"><img width="727" height="1000" class="stg-obj" data-i="2" src="assets/new/stage-buzzer.webp" alt="The Beat the Buzzer game stand"></div><div class="stg-chips" aria-hidden="true"><span class="stg-chip" data-i="0" style="left:91%;top:52%;--r:0deg;--z:0.60;--fd:0.00s"><img width="854" height="1500" src="assets/new/kiko-matcha.jpg" alt="Guest raising a Saints matcha drink at the KIKO Milano store opening" loading="lazy"></span><span class="stg-chip" data-i="0" style="left:91%;top:74%;--r:0deg;--z:0.85;--fd:0.08s"><img width="1125" height="1500" src="assets/new/kiko-cart-team.jpg" alt="Saints x KIKO Milano matcha cart with drinks at the KIKO store opening" loading="lazy"></span><span class="stg-chip" data-i="1" style="left:91%;top:52%;--r:0deg;--z:0.60;--fd:0.00s"><img width="1125" height="1500" src="assets/new/sh-bar.jpg" alt="Sunglass Hut charm bar with trays of charms and chains for personalising" loading="lazy"></span><span class="stg-chip" data-i="1" style="left:91%;top:74%;--r:0deg;--z:0.85;--fd:0.08s"><img width="900" height="1200" src="assets/a60-f4588d06ef.jpg" alt="Charm trays and branded Sunglass Hut pouches on the charm bar" loading="lazy"></span><span class="stg-chip" data-i="2" style="left:91%;top:52%;--r:0deg;--z:0.60;--fd:0.00s"><img width="860" height="1500" src="assets/new/kiko-props.jpg" alt="KIKO team with photo props in front of the KIKO Milano wall" loading="lazy"></span><span class="stg-chip" data-i="2" style="left:91%;top:74%;--r:0deg;--z:0.85;--fd:0.08s"><img width="844" height="1500" src="assets/new/kiko-sign-camera.jpg" alt="Guest taking part in Sign the Camera at the KIKO Milano store opening" loading="lazy"></span></div><div class="stg-top"><small>Built in the real world</small><span class="stg-count"><b id="stgN">01</b> / 03</span></div><div class="stg-info"><div class="stg-i" data-i="0"><small>KIKO Milano × Saints</small><h3>A co-branded matcha cart</h3><p>We brought Saints on board for the KIKO Point 90 opening, then designed and built the cart.</p><button class="stg-go" data-project="Kiko Milano">See the case file <span>&rarr;</span></button></div><div class="stg-i" data-i="1"><small>Reachuals × Sunglass Hut</small><h3>A charm bar for the store floor</h3><p>Designed, produced and installed in store, with branded pouches and live styling.</p><button class="stg-go" data-project="Reachuals × Sunglass Hut">See the case file <span>&rarr;</span></button></div><div class="stg-i" data-i="2"><small>KIKO Milano</small><h3>Games, booths and moments</h3><p>Beat the Buzzer, a photo booth and Sign the Camera: reasons for guests to stay, play and post.</p><button class="stg-go" data-project="Kiko Milano">See the case file <span>&rarr;</span></button></div></div><div class="stg-bar"><i id="stgBar"></i></div></div></section>
+<section id="stage" class="st3" aria-label="Built in the real world"><div class="st3-pin"><div class="st3-rail"><div class="st3-p p0"><div class="st3-t"><small>KIKO Milano × Saints</small><div class="st3-w">Collaborate</div><h3>A co-branded matcha cart</h3><p>We brought Saints on board for the KIKO Point 90 opening, then designed and built the cart.</p><button class="stg-go" data-project="Kiko Milano">See the case file <span>&rarr;</span></button></div><img class="st3-own" src="assets/new/stage-cart-v2.webp" width="838" height="819" alt="The Saints × KIKO matcha cart" loading="lazy"></div><div class="st3-p p1"><div class="st3-t"><small>Reachuals × Sunglass Hut</small><div class="st3-w">Activate</div><h3>A charm bar for the store floor</h3><p>Designed, produced and installed in store, with branded pouches and live styling.</p><button class="stg-go" data-project="Reachuals × Sunglass Hut">See the case file <span>&rarr;</span></button></div><img class="st3-own" src="assets/new/stage-sh-unit-v2.webp" width="473" height="1003" alt="The Sunglass Hut charm bar unit" loading="lazy"></div><div class="st3-p p2"><div class="st3-t"><small>KIKO Milano</small><div class="st3-w">Engage</div><h3>Games, booths and moments</h3><p>Beat the Buzzer, a photo booth and Sign the Camera: reasons for guests to stay, play and post.</p><button class="stg-go" data-project="Kiko Milano">See the case file <span>&rarr;</span></button></div><img class="st3-own" src="assets/new/stage-buzzer.webp" width="727" height="1000" alt="The Beat the Buzzer game stand" loading="lazy"></div></div><div class="st3-hero" aria-hidden="true"><i class="st3-sh"></i><div class="st3-o o0"><img src="assets/new/stage-cart-v2.webp" width="838" height="819" alt="The Saints × KIKO matcha cart"></div><div class="st3-o o1"><img src="assets/new/stage-sh-unit-v2.webp" width="473" height="1003" alt="The Sunglass Hut charm bar unit"></div><div class="st3-o o2"><img src="assets/new/stage-buzzer.webp" width="727" height="1000" alt="The Beat the Buzzer game stand"></div></div><div class="st3-dots" aria-hidden="true"><i></i><i></i><i></i></div></div></section>
 <section class="hl" id="highlights"><div class="hl-head"><div><small>Selected highlights</small><h2>Flagship Work</h2></div><a href="#projects">All projects &darr;</a></div><div class="hl-grid" id="hlGrid"></div></section><style>
 .brg{position:relative;height:300vh}
 .brg-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -1502,22 +1410,24 @@ const openProject = name => { const i = PJ.findIndex(p => p.name === name); cons
 document.querySelectorAll('[data-project]').forEach(b => { b.addEventListener('click', () => openProject(b.dataset.project)); if (b.tagName === 'DIV') b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(b.dataset.project); } }); });
 
 // ---- stage ----
-const stg = document.getElementById('stage');
-const STG = [{"bg": "#E9E8E9", "ink": "#4B392E"}, {"bg": "#E6E0D8", "ink": "#4B392E"}, {"bg": "#DED6CB", "ink": "#3A2218"}];
-const W = [...stg.querySelectorAll('.stg-w')], O = [...stg.querySelectorAll('.stg-obj')], I = [...stg.querySelectorAll('.stg-i')], C = [...stg.querySelectorAll('.stg-chip')];
-let step = -1, mx = 0, my = 0;
-const CZ = C.map(e => parseFloat(e.style.getPropertyValue('--z')) || 1);
-function setStep(k) {
-  if (k === step) return;
-  const prev = step; step = k;
-  const mark = (els, attr) => els.forEach(e => { const i = +e.dataset.i; e.classList.toggle('on', i === k); e.classList.toggle('out', i === prev && prev !== -1); });
-  mark(W); mark(O); mark(I); C.forEach(e => e.classList.toggle('on', +e.dataset.i === k));
-  stg.style.setProperty('--stg-bg', STG[k].bg); stg.style.setProperty('--stg-ink', STG[k].ink);
-  document.getElementById('stgN').textContent = '0' + (k + 1);
+const stg = document.getElementById('stage'), rail = stg.querySelector('.st3-rail'), SP = [...stg.querySelectorAll('.st3-p')], SO = [...stg.querySelectorAll('.st3-o')], SD = [...stg.querySelectorAll('.st3-dots i')], SH = stg.querySelector('.st3-sh'), SN = stg.querySelector('.st3-pin');
+let stAt = -1, stOn = -1;
+const ease = t => t < .5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t);
+// scroll travel in screens: rest on each section, then one full screen of scrolling to the next
+function stPos(y) { const rest = [.35, .55], run = 1; let a = y; for (let i = 0; i < 2; i++) { if (a <= rest[i]) return i; a -= rest[i]; if (a < run) return i + a; a -= run; } return 2; }
+function stDraw(pos) {
+  if (Math.abs(pos - stAt) < .0005) return; stAt = pos;
+  rail.style.transform = 'translate3d(0,' + (-pos * 100).toFixed(3) + '%,0)';
+  const i = Math.min(1, Math.floor(pos)), m = pos >= 2 ? 1 : pos - i;
+  // a quick turn while the edge of the next section passes behind the product
+  const t = Math.max(0, Math.min(1, (m - .36) / .28)), a = ease(t) * 180, lean = (m < .5 ? m : m - 1) * 16;
+  let w = 1;
+  SO.forEach((o, k) => { let r = null; if (k === i && a < 90) r = a; else if (k === i + 1 && a >= 90) r = a - 180; o.style.visibility = r === null ? 'hidden' : 'visible'; if (r !== null) { const f = Math.abs(r) / 90; w = 1 - f * .7; o.style.transform = 'rotateY(' + (r + lean * (1 - f)).toFixed(2) + 'deg) scale(' + (1 - f * .06).toFixed(3) + ')'; } });
+  SH.style.setProperty('--sw', w.toFixed(3));
+  SP.forEach((p, k) => p.style.setProperty('--to', Math.max(0, 1 - Math.abs(k - pos) * 4).toFixed(2))); // phones: text clears before it reaches the product
+  const on = Math.round(pos); if (on !== stOn) { stOn = on; SP.forEach((p, k) => { p.inert = k !== on; }); SD.forEach((d, k) => d.classList.toggle('on', k === on)); SN.classList.toggle('dk', on === 2); }
 }
-if (still) { O.forEach(e => e.classList.add('on')); I.forEach(e => e.classList.add('on')); }
-else setStep(0);
-addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
+if (!still) stDraw(0);
 
 // ---- Flagship Projects: tiles fade up once as they arrive ----
 const scT = [...document.querySelectorAll('.sc-t')];
@@ -1545,15 +1455,8 @@ if (!still) {
 function frame() {
   const vh = innerHeight, vw = innerWidth;
   // stage progress
-  const sr = stg.getBoundingClientRect(), sp = Math.min(1, Math.max(0, -sr.top / (sr.height - vh)));
-  if (!still && sr.bottom > 0 && sr.top < vh) {
-    setStep(Math.min(STG.length - 1, Math.floor(sp * STG.length * 0.999)));
-    const local = (sp * STG.length) % 1;
-    stg.style.setProperty('--wx', ((0.5 - local) * 6) + 'vw');
-    O[step].style.setProperty('--oy', ((0.5 - local) * 30 + my * 14) + 'px');
-    O[step].style.setProperty('--or', (mx * 4) + 'deg');
-    document.getElementById('stgBar').style.width = (sp * 100) + '%';
-  }
+  const sr = stg.getBoundingClientRect();
+  if (!still && sr.bottom > 0 && sr.top < vh) stDraw(stPos(Math.max(0, -sr.top) / vh));
   requestAnimationFrame(frame);
 }
 if (!still) requestAnimationFrame(frame);
@@ -1612,6 +1515,46 @@ html.opening:not(.entering) #home :is(.hero-actions,.hero-eyebrow,.hero-cap){ani
 @media(prefers-reduced-motion:reduce){#home :is(.hero-actions,.hero-eyebrow,.hero-cap){animation:none}.pp-plate .fr{clip-path:none;transition:none}}
 </style>
 <script src="assets/mint.js"></script>
+<style>
+/* ===== stage: words on the left, one large product pinned on the right while full-colour sections scroll up behind it ===== */
+.st3{position:relative;height:420vh;--hx:50vw;--hw:43vw;--hh:min(74vh,760px);--hb:11vh}
+body>#stage.st3{background:linear-gradient(#E9E8E9 50%,#4B392E 50%)!important}
+.st3-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;border-radius:34px 34px 0 0}
+.st3-rail{position:absolute;inset:0;will-change:transform}
+.st3-p{position:absolute;left:0;right:0;height:100%;background:linear-gradient(var(--g) 0 80%,var(--fl) 80%);color:var(--k)}
+.p0{--g:#E9E8E9;--fl:#DCDAD9;--k:#4B392E;--k2:#5A4A3C;top:0}.p1{--g:#BAA180;--fl:#AE9473;--k:#2A1E17;--k2:#2A1E17;top:100%}.p2{--g:#4B392E;--fl:#3F2F26;--k:#FAFAF8;--k2:#E9E8E9;top:200%}
+.st3-t{position:absolute;left:6vw;width:42vw;top:calc(50% + 8px);transform:translateY(-50%);z-index:1}
+.st3-t small{display:block;font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--k2)}
+.st3-w{font:400 min(10.2vw,24vh,190px)/.95 Belleza,serif;letter-spacing:-.05em;margin:14px 0 20px -.04em;white-space:nowrap}
+.st3-t h3{font:400 clamp(26px,2.2vw,36px)/1.1 Belleza,serif!important;letter-spacing:-.025em;color:var(--k);margin:0 0 10px}
+.st3-t p{font:400 16px/1.6 Inter,sans-serif;color:var(--k2);margin:0 0 26px;max-width:40ch}
+.st3 .stg-go{background:#4B392E;color:#FAFAF8;border:0;border-radius:40px;padding:0 24px;min-height:48px;font:600 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.st3 .p2 .stg-go{background:#E9E8E9;color:#4B392E}
+.stg-go span{display:inline-block;transition:transform .3s}
+@media(hover:hover) and (pointer:fine){.stg-go:hover span{transform:translateX(5px)}}
+.st3-hero{position:absolute;left:var(--hx);width:var(--hw);height:var(--hh);bottom:var(--hb);perspective:1700px;pointer-events:none;z-index:2}
+.st3-o{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;will-change:transform;transform-origin:50% 100%}
+.st3-o img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.st3-o.o0 img{width:min(100%,660px)}.st3-o.o1 img,.st3-o.o2 img{height:100%}
+.st3-sh{position:absolute;left:50%;bottom:-3.5%;width:78%;height:11%;margin-left:-39%;background:radial-gradient(closest-side,rgba(30,20,14,.42),rgba(30,20,14,0));transform:scaleX(var(--sw,1))}
+.st3-dots{position:absolute;right:6vw;bottom:5vh;display:flex;gap:8px;z-index:3}
+.st3-dots i{width:22px;height:3px;border-radius:2px;background:currentColor;opacity:.28;transition:opacity .3s,width .3s}
+.st3-dots i.on{opacity:1;width:44px}.st3-pin{color:#4B392E}.st3-pin.dk{color:#FAFAF8}
+.st3-own{display:none}
+@media(max-width:860px){
+ .st3{height:430vh;--hx:8vw;--hw:84vw;--hh:38vh;--hb:calc(100svh - 84px - 42vh)}
+ .st3-p{background:linear-gradient(var(--g) 0 calc(84px + 37vh),var(--fl) calc(84px + 37vh) calc(84px + 46vh),var(--g) calc(84px + 46vh))}
+ .st3-t{left:22px;width:auto;right:22px;top:calc(84px + 46vh + 22px);transform:none}
+ .st3-w{font-size:min(19vw,11vh);margin:8px 0 8px -.04em}
+ .st3-t small{font-size:11px}.st3-t h3{font-size:24px!important;margin:0 0 6px}.st3-t p{font-size:14px;line-height:1.5;margin:0 0 16px}
+ .st3-dots{display:none}.st3-t{opacity:var(--to,1)}
+}
+@media(max-width:860px) and (max-height:720px){.st3-t p{display:none}.st3-t h3{margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){
+ .st3{height:auto}.st3-pin{position:static;height:auto;overflow:visible}.st3-rail{position:static}.st3-p{position:relative;top:0;height:100vh;min-height:620px}
+ .st3-hero,.st3-dots{display:none}.st3-own{display:block;position:absolute;left:var(--hx);width:var(--hw);height:var(--hh);bottom:var(--hb);object-fit:contain;object-position:bottom}
+}
+</style>
 <style>/* titles: Belleza Regular, per the brand guidelines */
 h1,h2,.sv-row h3,.stg-i h3,.pp-title{font-family:Belleza,serif!important;font-weight:400!important}</style>
 </body>
